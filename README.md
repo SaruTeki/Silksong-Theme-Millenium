@@ -47,7 +47,7 @@ Steam sometimes updates its interface and renames the CSS classes of its windows
    ```
 
    Node.js 22 or newer is required. If Millennium's remote debugging uses another port than 8080: `node tools/check-theme.js --port 8081` (or the `STEAM_CDP_PORT` variable).
-3. Read the lines: `[OK]`, `[FAIL]` or `[SKIPPED]`. A `[SKIPPED]` line is not an error (element absent from the current view, window closed). The script changes nothing in Steam and exits with code 1 as soon as a check fails.
+3. Read the lines: `[OK]`, `[FAIL]` or `[SKIPPED]`. A `[SKIPPED]` line is not an error (element absent from the current view, window closed). The Hornet check is skipped while the Steam window is hidden or minimized. The script changes nothing in Steam and exits with code 1 as soon as a check fails.
 
 The script reads computed styles inside Steam (remote debugging port, 127.0.0.1:8080) and checks: the theme variables and font, the silk-and-abyss backdrop, the glass sidebar, the Hornets, the home shelves and their mask, the game page (crimson button, header mask, visible content), the "Post-Game Summary", and, when open, the Friends, chat, Game Properties and Settings windows.
 

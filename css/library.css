@@ -524,7 +524,7 @@ body {
     flex: 0 0 36px !important;
 }
 
-/* Post-game summary carousel (game page > Activité > "Résumé post-partie"):
+/* Post-game summary carousel (game page > Activity > post-game summary):
    its row fills the panel box edge to edge with no native mask, so the next
    card was cut hard on the panel's right border. Fade it out 4px before that
    border (opaque until 20px from the edge, like the 20px left inset of the
@@ -748,7 +748,7 @@ body {
     color: inherit !important;
 }
 
-/* "À la une" news ribbon: Steam's blue gradient becomes crimson silk */
+/* "Featured" news ribbon: Steam's blue gradient becomes crimson silk */
 ._5vCM-W9orgY- .jOrR968-SXs- {
     box-sizing: border-box;
     background: linear-gradient(90deg, rgba(200, 32, 47, 0.92) 0%, rgba(109, 16, 26, 0.6) 34%, rgba(9, 21, 26, 0) 100%) !important;
@@ -827,7 +827,7 @@ body {
     border-radius: 999px !important;
 }
 
-/* 'Contenu de la communauté' banner on game pages: Steam blue becomes a crimson ribbon */
+/* "Community content" banner on game pages: Steam blue becomes a crimson ribbon */
 ._5vCM-W9orgY- h2.HuknN6Nq7JE {
     background-image:
         radial-gradient(circle at 0px 20%, rgba(234, 69, 82, 0.22) 0%, rgba(34, 34, 39, 0) 22%),
