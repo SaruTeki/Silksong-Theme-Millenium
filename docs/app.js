@@ -13,21 +13,30 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* Apparition douce des blocs au défilement. */
+  /* Apparition douce des blocs au défilement. Sans script, tout reste visible :
+     la classe `js` n'est posée que lorsque l'observation démarre. */
   const reveals = $$(".reveal");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if ("IntersectionObserver" in window && !calm) {
-    const io = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("in");
-          io.unobserve(entry.target);
+  if (reveals.length) {
+    if (!("IntersectionObserver" in window) || calm) {
+      reveals.forEach((el) => el.classList.add("in"));
+    } else {
+      reveals.forEach((el) => {
+        if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("in");
+      });
+      document.documentElement.classList.add("js");
+      const io = new IntersectionObserver((entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
+            entry.target.classList.add("in");
+            io.unobserve(entry.target);
+          }
         }
-      }
-    }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
-    reveals.forEach((el) => io.observe(el));
-  } else {
-    reveals.forEach((el) => el.classList.add("in"));
+      }, { rootMargin: "0px 0px -6% 0px", threshold: 0.08 });
+      reveals.forEach((el) => {
+        if (!el.classList.contains("in")) io.observe(el);
+      });
+    }
   }
 
   /* Copie dans le presse-papiers : pastilles de couleur et raccourcis. */

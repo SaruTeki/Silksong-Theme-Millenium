@@ -27,7 +27,7 @@ Silksong remplace le fond de la bibliothèque par une peinture « soie et abîme
 
 ## Installation
 
-1. Copier le dossier `theme-silksong` du dépôt dans `Steam/millennium/themes/` et le renommer `silksong` — ou décompresser `silksong-theme.zip` dans ce dossier (l'archive contient déjà le dossier `silksong/`).
+1. Décompresser `silksong-theme.zip` dans `Steam/millennium/themes/` : l'archive contient déjà le dossier `silksong/`. Pour suivre les mises à jour du dépôt, cloner plutôt celui-ci sous ce nom : `git clone https://github.com/SaruTeki/silksong.git silksong`.
 2. Dans Steam : **Millennium > Paramètres > Thèmes**, choisir **Silksong**, puis recharger l'interface quand Steam le propose.
    - Raccourci : ouvrir `steam://millennium/settings/themes/enable/silksong` (menu Démarrer, ou `steam.exe steam://millennium/settings/themes/enable/silksong`).
 
