@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="ink" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#14485e"/>
+      <stop offset="0.45" stop-color="#0f3648"/>
+      <stop offset="1" stop-color="#071b27"/>
+    </linearGradient>
+    <radialGradient id="crimsonMist" cx="0.78" cy="0.24" r="0.56">
+      <stop offset="0" stop-color="#ff4b62" stop-opacity="0.5"/>
+      <stop offset="0.5" stop-color="#b0243c" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#b0243c" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealMist" cx="0.18" cy="0.8" r="0.7">
+      <stop offset="0" stop-color="#45cbd6" stop-opacity="0.6"/>
+      <stop offset="0.5" stop-color="#23909e" stop-opacity="0.24"/>
+      <stop offset="1" stop-color="#23909e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="goldHaze" cx="0.52" cy="1.05" r="0.6">
+      <stop offset="0" stop-color="#f0cf8e" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#f0cf8e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="topShade" cx="0.5" cy="0" r="0.9">
+      <stop offset="0" stop-color="#02060a" stop-opacity="0.3"/>
+      <stop offset="1" stop-color="#02060a" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="blur" x="-45%" y="-60%" width="190%" height="220%">
+      <feGaussianBlur stdDeviation="70"/>
+    </filter>
+  </defs>
+
+  <rect width="1920" height="1080" fill="url(#ink)"/>
+  <rect width="1920" height="1080" fill="url(#crimsonMist)"/>
+  <rect width="1920" height="1080" fill="url(#tealMist)"/>
+  <rect width="1920" height="1080" fill="url(#goldHaze)"/>
+
+  <ellipse cx="1440" cy="230" rx="520" ry="340" fill="#ff4560" opacity="0.22" filter="url(#blur)"/>
+  <ellipse cx="330" cy="850" rx="600" ry="360" fill="#3cc4d0" opacity="0.3" filter="url(#blur)"/>
+  <ellipse cx="1050" cy="1040" rx="520" ry="220" fill="#e8c98a" opacity="0.16" filter="url(#blur)"/>
+
+  <g fill="none" stroke-linecap="round">
+    <path d="M-80 820 C 300 560 620 1010 1040 760 S 1620 380 2020 600" stroke="#ffe2a8" stroke-opacity="0.8" stroke-width="4.6"/>
+    <path d="M-80 862 C 300 602 620 1052 1040 802 S 1620 422 2020 642" stroke="#fff3da" stroke-opacity="0.5" stroke-width="2"/>
+    <path d="M520 -40 C 660 240 380 470 700 740 S 1180 1010 1080 1140" stroke="#7fe3e9" stroke-opacity="0.6" stroke-width="3.6"/>
+    <path d="M1910 90 C 1560 170 1360 420 1500 660 S 1800 920 1620 1140" stroke="#ffe2a8" stroke-opacity="0.6" stroke-width="3.6"/>
+    <path d="M80 -40 C 160 230 520 290 740 150 S 1060 10 1300 120" stroke="#f5c77f" stroke-opacity="0.52" stroke-width="3"/>
+    <path d="M980 300 C 1160 200 1360 300 1310 480 C 1260 650 1030 670 950 520 C 900 430 960 340 1070 345" stroke="#ffe2a8" stroke-opacity="0.62" stroke-width="3.8"/>
+    <path d="M280 470 C 420 360 600 440 560 570 C 530 665 400 650 385 575" stroke="#7fe3e9" stroke-opacity="0.58" stroke-width="3.2"/>
+    <path d="M1660 280 C 1750 235 1830 280 1795 360 C 1765 425 1680 405 1685 350" stroke="#ffe2a8" stroke-opacity="0.52" stroke-width="3"/>
+    <path d="M640 850 C 770 760 940 800 915 910 C 895 990 760 1000 720 925" stroke="#f5c77f" stroke-opacity="0.5" stroke-width="3"/>
+  </g>
+
+  <g fill="#ffeccc">
+    <circle cx="430" cy="312" r="4.2" opacity="0.88"/>
+    <circle cx="518" cy="268" r="2.6" opacity="0.7"/>
+    <circle cx="1470" cy="238" r="3.6" opacity="0.8"/>
+    <circle cx="1584" cy="330" r="2.4" opacity="0.65"/>
+    <circle cx="940" cy="612" r="3.6" opacity="0.8"/>
+    <circle cx="1050" cy="470" r="2.6" opacity="0.65"/>
+    <circle cx="332" cy="700" r="2.8" opacity="0.65"/>
+    <circle cx="1720" cy="712" r="3.8" opacity="0.75"/>
+    <circle cx="250" cy="520" r="2.4" opacity="0.6"/>
+    <circle cx="1310" cy="826" r="3" opacity="0.7"/>
+    <circle cx="760" cy="210" r="2.4" opacity="0.6"/>
+    <circle cx="1120" cy="910" r="2.8" opacity="0.6"/>
+  </g>
+  <g fill="#ff5566">
+    <circle cx="372" cy="404" r="3.6" opacity="0.8"/>
+    <circle cx="602" cy="338" r="2.6" opacity="0.65"/>
+    <circle cx="1180" cy="712" r="3.4" opacity="0.72"/>
+    <circle cx="760" cy="568" r="2.6" opacity="0.65"/>
+    <circle cx="1540" cy="520" r="2.8" opacity="0.6"/>
+    <circle cx="230" cy="820" r="3.4" opacity="0.65"/>
+  </g>
+
+  <rect width="1920" height="200" fill="url(#topShade)"/>
+</svg>

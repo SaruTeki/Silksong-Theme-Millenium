@@ -1,0 +1,866 @@
+/* Silksong: main Steam window (title bar, library, game pages). */
+
+html,
+body {
+    background: #04080b !important;
+}
+
+body {
+    color: var(--sk-bone-soft);
+}
+
+/* ---- Backdrop ---- */
+
+.sVA9AvgOey4- {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    /* Silksong silk-and-abyss backdrop: teal night, crimson mist and gold silk threads */
+    background:
+        linear-gradient(180deg, rgba(4, 8, 11, 0.06) 0%, rgba(4, 8, 11, 0.02) 45%, rgba(3, 6, 9, 0.14) 100%),
+        url("../images/backdrop.svg?v=5") center / cover no-repeat #0a202c !important;
+}
+
+.sVA9AvgOey4-::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(115% 100% at 50% 45%, rgba(2, 4, 6, 0) 62%, rgba(2, 4, 6, 0.34) 100%),
+        linear-gradient(90deg, rgba(2, 5, 7, 0.26) 0%, rgba(2, 5, 7, 0) 18%, rgba(2, 5, 7, 0) 82%, rgba(2, 5, 7, 0.22) 100%);
+}
+
+:is(.q3O-Z2poN58-, .qDzIu8nyxQg-, .XE0-5ReyAJc-, .HlxcAb-IEBU-, .vkanknXlxnc-, .f7KGyeBH-8k-, .OnJ8dHEJeWk-, ._2gPq-s1mOX4-, .Ts7QPz3pNsA-, .OzdLja6bRd4-, .CejrUD0B-k8-, ._4jbG0oe2QO4-, .-Jz-lDb1AVM-) {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* ---- Title bar and navigation ---- */
+
+.d6lC1DgobB8- {
+    background: linear-gradient(180deg, rgba(4, 9, 12, 0.88) 0%, rgba(4, 9, 12, 0.62) 62%, rgba(4, 9, 12, 0.34) 100%) !important;
+    backdrop-filter: blur(12px) saturate(1.15);
+    box-shadow: none !important;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.16) !important;
+}
+
+/* first row: Steam menu, window buttons */
+.oLRWSnXHl10- {
+    background: transparent !important;
+}
+
+.VDQJuFEEWG0- .S6nGVtyaaOo- {
+    color: var(--sk-bone-soft) !important;
+    font-family: var(--sk-font-ui) !important;
+    font-size: 13px !important;
+    letter-spacing: 0.015em;
+    transition: color 0.15s ease;
+}
+
+.VDQJuFEEWG0- .S6nGVtyaaOo- > div {
+    color: inherit !important;
+}
+
+.VDQJuFEEWG0- .S6nGVtyaaOo-:hover {
+    color: var(--sk-gold-bright) !important;
+}
+
+.lTKivHuJlDM- {
+    color: var(--sk-bone-soft) !important;
+}
+
+/* account chip in the title bar: deep teal glass with a gold rim (Steam's green online tint) */
+.VqBHOVNze5M- {
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(16, 44, 50, 0.92) 0%, rgba(8, 20, 24, 0.94) 100%) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.34) !important;
+    color: var(--sk-bone-soft) !important;
+}
+
+.VqBHOVNze5M- * {
+    color: var(--sk-bone-soft) !important;
+}
+
+/* status stripe right of the avatar: Steam's cyan, green, yellow and grey become theme colours.
+   Steam states: no class = offline, .online, .ingame, and .awayOrSnooze added to online or ingame. */
+.VqBHOVNze5M- .avatarStatus {
+    background-image: linear-gradient(180deg, var(--sk-muted) 0%, #5d7777 100%) !important;
+}
+
+.VqBHOVNze5M-.online .avatarStatus {
+    background-image: linear-gradient(180deg, var(--sk-teal) 0%, #2f8f95 100%) !important;
+}
+
+.VqBHOVNze5M-.ingame .avatarStatus {
+    background-image: linear-gradient(180deg, var(--sk-crimson-bright) 0%, var(--sk-crimson) 100%) !important;
+}
+
+.VqBHOVNze5M-.awayOrSnooze .avatarStatus {
+    background-image: linear-gradient(180deg, var(--sk-gold-bright) 0%, var(--sk-gold) 100%) !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    opacity: 1 !important;
+}
+
+.VqBHOVNze5M- .avatarHolder img {
+    border-color: rgba(201, 164, 92, 0.4) !important;
+}
+
+/* second row: the top navigation, centered as a pill bar */
+.AvYYV-KXj-0- {
+    box-sizing: border-box;
+    background: transparent !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    justify-content: center;
+}
+
+.AvYYV-KXj-0- .TeJUR2Ktcfk- {
+    justify-content: center !important;
+    align-items: center !important;
+}
+
+.AvYYV-KXj-0- .TeJUR2Ktcfk- > svg {
+    color: var(--sk-bone-soft) !important;
+    fill: currentColor !important;
+    opacity: 0.65;
+    transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.AvYYV-KXj-0- .TeJUR2Ktcfk- > svg:hover {
+    color: var(--sk-gold-bright) !important;
+    opacity: 1;
+}
+
+.AvYYV-KXj-0- .S6nGVtyaaOo-._9i6wly5eFP8- {
+    display: flex !important;
+    align-items: center;
+    height: 30px !important;
+    padding: 0 3px;
+}
+
+.AvYYV-KXj-0- ._7Ncqx72nJZs- {
+    box-sizing: border-box;
+    display: flex !important;
+    align-items: center;
+    height: 26px !important;
+    padding: 0 15px !important;
+    color: var(--sk-bone-soft) !important;
+    font-family: var(--sk-font-display) !important;
+    font-size: 11.5px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.06em !important;
+    text-transform: uppercase;
+    background-color: transparent !important;
+    background-image: none !important;
+    box-shadow: none !important;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.AvYYV-KXj-0- ._7Ncqx72nJZs-:hover {
+    color: var(--sk-gold-bright) !important;
+}
+
+.AvYYV-KXj-0- ._1CKlUMeUypQ- ._7Ncqx72nJZs- {
+    color: #fff4e2 !important;
+    background: linear-gradient(180deg, rgba(216, 40, 55, 0.95) 0%, rgba(126, 16, 27, 0.95) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(236, 209, 144, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 0 16px rgba(200, 32, 47, 0.35) !important;
+}
+
+.AG1LMhd36Ls- {
+    background: transparent !important;
+}
+
+.AG1LMhd36Ls- ._2qaCGzBcyVI- {
+    background: rgba(6, 13, 17, 0.82) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.24), 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+    color: var(--sk-dim) !important;
+}
+
+.AG1LMhd36Ls- .Sp7UnemH-R4- {
+    color: var(--sk-dim) !important;
+}
+
+/* ---- Floating panes ---- */
+
+.jsz9DAW75D8- {
+    box-sizing: border-box;
+    height: calc(100% - 16px) !important;
+    margin: 8px 3px 8px 8px;
+    padding: 4px 2px 2px;
+    border: none !important;
+    border-radius: 14px !important;
+    background:
+        linear-gradient(180deg, rgba(6, 18, 24, 0.54) 0%, rgba(4, 11, 15, 0.42) 58%, rgba(3, 9, 12, 0.34) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 12px 32px rgba(0, 0, 0, 0.45) !important;
+    backdrop-filter: blur(6px) saturate(1.2);
+    z-index: 2;
+}
+
+.jsz9DAW75D8- .ReactVirtualized__Grid {
+    border-radius: 0 0 13px 13px;
+}
+
+:is(.YohatNk4kL4-, ._5vCM-W9orgY-) {
+    box-sizing: border-box;
+    flex: 1 1 auto;
+    width: auto !important;
+    height: auto !important;
+    margin: 8px 8px 8px 3px;
+    overflow: hidden !important;
+    border-radius: 16px !important;
+    background:
+        linear-gradient(180deg, rgba(5, 14, 19, 0.36) 0%, rgba(4, 10, 14, 0.3) 55%, rgba(3, 8, 11, 0.4) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.07), 0 16px 42px rgba(0, 0, 0, 0.5) !important;
+    backdrop-filter: blur(3px) saturate(1.15);
+}
+
+:is(.OzdLja6bRd4-, .Ts7QPz3pNsA-) {
+    border-top: none !important;
+}
+
+:is(.ziAjaKR84OY-, .O6-bj2KvXcU-) {
+    height: calc(100% - 16px);
+    margin: 8px 0;
+    background-color: transparent !important;
+}
+
+:is(.ziAjaKR84OY-, .O6-bj2KvXcU-):hover {
+    background-color: rgba(200, 32, 47, 0.6) !important;
+}
+
+/* ---- Library sidebar ---- */
+
+.OMX-rn-oGME- {
+    background: transparent !important;
+    box-shadow: none !important;
+}
+
+._3xhtNXCYjsk- {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(201, 164, 92, 0.16) !important;
+    border-radius: 8px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+._3xhtNXCYjsk-:hover {
+    background: rgba(200, 32, 47, 0.12) !important;
+    border-color: rgba(201, 164, 92, 0.36) !important;
+}
+
+.B9s47JCLQwQ- {
+    background: transparent !important;
+    border-radius: 8px !important;
+    color: var(--sk-bone-soft) !important;
+    font-family: var(--sk-font-display) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+}
+
+.B9s47JCLQwQ-.BEV02P-kgMM- {
+    background: linear-gradient(90deg, rgba(200, 32, 47, 0.34) 0%, rgba(200, 32, 47, 0.08) 100%) !important;
+    color: var(--sk-bone) !important;
+    box-shadow: inset 2px 0 0 var(--sk-crimson-bright) !important;
+}
+
+/* collections (grid) button next to "Accueil" */
+.YNaQwPd6Wdg- a.Vr1UZJgB-Oc- {
+    background-color: rgba(255, 255, 255, 0.035) !important;
+    border-color: rgba(201, 164, 92, 0.16) !important;
+    border-radius: 7px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.YNaQwPd6Wdg- a.Vr1UZJgB-Oc-:hover {
+    background-color: rgba(201, 164, 92, 0.12) !important;
+    border-color: rgba(201, 164, 92, 0.32) !important;
+}
+
+.YNaQwPd6Wdg- .BMkCriv0PH4- {
+    background-color: var(--sk-bone-soft) !important;
+}
+
+.YNaQwPd6Wdg- a.Vr1UZJgB-Oc-:hover .BMkCriv0PH4- {
+    background-color: var(--sk-gold-bright) !important;
+}
+
+/* filter row */
+._74kpZ34FrZw- .RcfQhG7l5pc- {
+    background-color: rgba(255, 255, 255, 0.035) !important;
+    border: 1px solid rgba(201, 164, 92, 0.16) !important;
+    border-radius: 7px !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+._74kpZ34FrZw- .RcfQhG7l5pc-:hover {
+    background-color: rgba(201, 164, 92, 0.1) !important;
+    border-color: rgba(201, 164, 92, 0.32) !important;
+}
+
+._74kpZ34FrZw- .DialogDropDown_CurrentDisplay {
+    color: var(--sk-bone-soft) !important;
+    font-weight: 500;
+}
+
+._74kpZ34FrZw- .hfDrOj1mFXU- svg {
+    background-color: rgba(4, 9, 12, 0.72) !important;
+    border-color: rgba(201, 164, 92, 0.3) !important;
+    border-radius: 6px !important;
+    color: var(--sk-bone-soft) !important;
+}
+
+._74kpZ34FrZw- .hfDrOj1mFXU-:hover svg {
+    border-color: rgba(201, 164, 92, 0.55) !important;
+    color: var(--sk-gold-bright) !important;
+}
+
+/* search box */
+.jMO7czlJARs- {
+    background-color: transparent !important;
+}
+
+.jMO7czlJARs- .DialogTextInputBase,
+.S-tynbigxQA- .DialogTextInputBase {
+    background-color: rgba(4, 9, 12, 0.72) !important;
+    border: 1px solid rgba(201, 164, 92, 0.22) !important;
+    border-radius: 8px !important;
+    color: var(--sk-bone) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.jMO7czlJARs- .DialogTextInputBase:hover,
+.S-tynbigxQA- .DialogTextInputBase:hover {
+    border-color: rgba(201, 164, 92, 0.4) !important;
+}
+
+.jMO7czlJARs- .DialogTextInputBase:focus,
+.S-tynbigxQA- .DialogTextInputBase:focus {
+    border-color: rgba(234, 69, 82, 0.72) !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.5), 0 0 0 2px rgba(200, 32, 47, 0.18) !important;
+}
+
+.jMO7czlJARs- input::placeholder,
+.S-tynbigxQA- input::placeholder {
+    color: var(--sk-muted) !important;
+}
+
+.jsz9DAW75D8- ._7U251swWt7s- {
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    border-radius: 6px !important;
+}
+
+.jsz9DAW75D8- ._7U251swWt7s-:hover {
+    background-color: rgba(200, 32, 47, 0.28) !important;
+}
+
+/* advanced filter pane */
+.FUKKf8hvFls- {
+    background: linear-gradient(180deg, rgba(10, 22, 27, 0.985) 0%, rgba(5, 11, 15, 0.985) 100%) !important;
+    border-radius: 0 14px 14px 14px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.28), 0 18px 46px rgba(0, 0, 0, 0.55) !important;
+}
+
+.FUKKf8hvFls- .MYcc8hqNR6Q- {
+    color: var(--sk-gold-bright) !important;
+}
+
+.FUKKf8hvFls- .DialogCheckbox {
+    background: rgba(255, 255, 255, 0.04) !important;
+    border: none !important;
+    border-radius: 4px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.24) !important;
+}
+
+.FUKKf8hvFls- .DialogCheckbox svg path {
+    stroke: var(--sk-crimson-bright) !important;
+}
+
+.FUKKf8hvFls- .DialogDropDown,
+.FUKKf8hvFls- .DialogInput {
+    background: rgba(255, 255, 255, 0.04) !important;
+    background-image: none !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.18) !important;
+    color: var(--sk-bone) !important;
+}
+
+/* game rows */
+.-RwMs73Mz64- {
+    border-radius: 6px !important;
+    color: var(--sk-bone-soft) !important;
+    transition: background-color 0.12s ease, color 0.12s ease;
+}
+
+.-RwMs73Mz64-:hover,
+.-RwMs73Mz64-.m4Uw1LHj1yE- {
+    background-color: rgba(201, 164, 92, 0.09) !important;
+    color: var(--sk-bone) !important;
+}
+
+.ODPRTCMa5g0- .-RwMs73Mz64-,
+.-RwMs73Mz64-.ODPRTCMa5g0- {
+    background: linear-gradient(90deg, rgba(200, 32, 47, 0.4) 0%, rgba(200, 32, 47, 0.12) 100%) !important;
+    color: #fff4e2 !important;
+    box-shadow: inset 2px 0 0 var(--sk-crimson-bright), inset 0 0 0 1px rgba(236, 209, 144, 0.1) !important;
+}
+
+.ODPRTCMa5g0- .-RwMs73Mz64-:hover,
+.-RwMs73Mz64-.ODPRTCMa5g0-:hover {
+    background: linear-gradient(90deg, rgba(216, 40, 55, 0.52) 0%, rgba(200, 32, 47, 0.16) 100%) !important;
+}
+
+/* Steam paints solid rgb(88, 111, 150) on hovered descendants of a selected row */
+.ODPRTCMa5g0-.-RwMs73Mz64- :hover,
+.ODPRTCMa5g0- .-RwMs73Mz64- :hover {
+    background-color: transparent !important;
+}
+
+/* the full-width copy of a truncated row on hover */
+.-RwMs73Mz64-.m4Uw1LHj1yE- {
+    color: #fff4e2 !important;
+    background: linear-gradient(rgba(201, 164, 92, 0.1), rgba(201, 164, 92, 0.1)), rgba(8, 17, 21, 0.97) !important;
+    border: 1px solid rgba(201, 164, 92, 0.35) !important;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* ---- Bottom bar ---- */
+
+.DzHIT5Uwdts- {
+    background: transparent !important;
+    border-top: none !important;
+    box-shadow: none !important;
+}
+
+.HlivdmRReCw-,
+.h6ztqgqtW-M-,
+.kQa4r1iuV-g- {
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(15, 31, 38, 0.84) 0%, rgba(6, 14, 18, 0.8) 100%) !important;
+    border-radius: 999px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 6px 16px rgba(0, 0, 0, 0.4) !important;
+    backdrop-filter: blur(12px);
+    color: var(--sk-bone-soft) !important;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.HlivdmRReCw-:hover,
+.h6ztqgqtW-M-:hover,
+.kQa4r1iuV-g-:hover {
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.35) 0%, rgba(109, 16, 26, 0.6) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(236, 209, 144, 0.5), 0 6px 16px rgba(0, 0, 0, 0.45) !important;
+}
+
+.HlivdmRReCw- *,
+.h6ztqgqtW-M- *,
+.kQa4r1iuV-g- * {
+    color: var(--sk-bone-soft);
+}
+
+/* download progress */
+.oJVG4u0yhBE- {
+    --color-progress-bar-foreground: var(--sk-crimson-bright) !important;
+    --color-progress-bar-background: rgba(200, 32, 47, 0.22) !important;
+}
+
+/* ---- Library home ---- */
+
+.jMO7czlJARs- .TextInput,
+.jMO7czlJARs- input {
+    caret-color: var(--sk-gold-bright);
+}
+
+/* "Add a shelf" header */
+.E7wIk29vQGI- {
+    color: var(--sk-gold) !important;
+}
+
+.p0oatbGjOv4- {
+    font-family: var(--sk-font-display) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.12em !important;
+    text-transform: uppercase;
+    color: var(--sk-gold) !important;
+    opacity: 0.9;
+    transition: color 0.15s ease;
+}
+
+.p0oatbGjOv4-:hover {
+    color: var(--sk-crimson-bright) !important;
+}
+
+._5vCM-W9orgY- .tG7qCineEyU- {
+    filter: sepia(1) saturate(2.2) brightness(1.1);
+    opacity: 0.8;
+}
+
+/* shelves as dark display cases */
+.J0tG1UwH-N8- {
+    background: linear-gradient(180deg, rgba(10, 25, 31, 0.44) 0%, rgba(6, 14, 18, 0.36) 100%) !important;
+    border-radius: 12px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.035) !important;
+}
+
+/* Shelf carousels: the next card fades out just before the shelf's right border
+   (transparent 19px before the scroller's right end, which is 4px inside the shelf
+   box), so a cut card sliver no longer spills over the shelf edge and the scrollbar.
+   The left stops follow Steam's --negative-margin (24px) minus the shelf's 9px padding.
+   The end spacer is 1px wider than the fully opaque zone (35px) so the last card
+   stays whole when the row is scrolled to its end. */
+.J0tG1UwH-N8- ._2GDwall-nk8-._5RjBnKmf0Ro- {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) calc(var(--negative-margin, 24px) - 9px), #000 var(--negative-margin, 24px), #000 calc(100% - 35px), rgba(0, 0, 0, 0) calc(100% - 19px)) !important;
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) calc(var(--negative-margin, 24px) - 9px), #000 var(--negative-margin, 24px), #000 calc(100% - 35px), rgba(0, 0, 0, 0) calc(100% - 19px)) !important;
+}
+
+.J0tG1UwH-N8- ._2GDwall-nk8-._5RjBnKmf0Ro-::after {
+    flex: 0 0 36px !important;
+}
+
+/* Post-game summary carousel (game page > Activité > "Résumé post-partie"):
+   its row fills the panel box edge to edge with no native mask, so the next
+   card was cut hard on the panel's right border. Fade it out 4px before that
+   border (opaque until 20px from the edge, like the 20px left inset of the
+   first card), mirror the fade on the left when scrolled, and widen the end
+   spacer from 16px to 22px so the last card stays whole at the row's end. */
+._2GDwall-nk8-.hdJYYaKDDqU- {
+    -webkit-mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 4px, #000 20px, #000 calc(100% - 20px), rgba(0, 0, 0, 0) calc(100% - 4px)) !important;
+    mask-image: linear-gradient(to right, rgba(0, 0, 0, 0) 4px, #000 20px, #000 calc(100% - 20px), rgba(0, 0, 0, 0) calc(100% - 4px)) !important;
+}
+
+._2GDwall-nk8-.hdJYYaKDDqU- .uQE2-5aRJtg- {
+    flex: 0 0 22px !important;
+    width: 22px !important;
+}
+
+.J0tG1UwH-N8- .DialogDropDown {
+    background: transparent !important;
+    background-image: none !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.J0tG1UwH-N8- .DialogDropDown_CurrentDisplay {
+    font-family: var(--sk-font-display) !important;
+    font-size: 12px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase;
+    color: var(--sk-bone) !important;
+}
+
+.J0tG1UwH-N8- .HgAA6kqj8wo- {
+    color: var(--sk-gold) !important;
+}
+
+.J0tG1UwH-N8- .ho6xL8OGVB4- {
+    border-radius: 6px !important;
+    background-color: rgba(255, 255, 255, 0.04) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.16) !important;
+    transition: background-color 0.15s ease;
+}
+
+.J0tG1UwH-N8- .ho6xL8OGVB4-:hover {
+    background-color: rgba(200, 32, 47, 0.3) !important;
+}
+
+/* What's New strip (shown if the Hide What's New plugin is off) */
+.txLryFC2Jig- {
+    background: linear-gradient(180deg, rgba(10, 25, 31, 0.52) 0%, rgba(6, 14, 18, 0.46) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(10, 25, 31, 0.52) 0%, rgba(6, 14, 18, 0.46) 100%) !important;
+    border-bottom: 1px solid rgba(201, 164, 92, 0.18) !important;
+}
+
+/* radial gradient behind the grid views */
+._8-d8yGXegFc-::after {
+    background: none !important;
+}
+
+:is(.rOIqmU9Ripo-, .ZgWB4b-NxaM-, .CRYUjV9dgXQ-) {
+    background: transparent !important;
+}
+
+/* collections page: Steam's dark gradient over the pane */
+.v-FPNUwrkrc- {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* ---- Game page ---- */
+
+.shMQ9aPAAXY-,
+.xJCu416q0eo-.shMQ9aPAAXY-,
+.xOfwJtO8ewM- {
+    background: transparent !important;
+    background-image: none !important;
+}
+
+/* The Hide What's New plugin can mistake the content panel of a game page for a
+   news shelf (empty reviews grid + page gear icon) and marks it
+   [data-hide-whats-new], which hides everything under the hero. Keep the game
+   page content visible; the plugin's own rule stays in place for the shelves. */
+.aqfOaplliDM- [data-hide-whats-new] {
+    display: block !important;
+}
+
+.aqfOaplliDM- [data-hide-whats-new] [data-hide-whats-new] {
+    display: flex !important;
+}
+
+/* the hero fades into the page */
+._1SO3fzpXZMg- {
+    mask-image: linear-gradient(to bottom, #000 0%, #000 78%, transparent 100%);
+}
+
+/* collection badges in the hero's top right */
+._0kKrRYVxhoM- {
+    margin: 0 !important;
+    padding: 3px 12px !important;
+    border-radius: 999px !important;
+    background: rgba(8, 17, 21, 0.85) !important;
+    border: 1px solid rgba(201, 164, 92, 0.3) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
+    color: var(--sk-bone) !important;
+}
+
+/* Play / Install / Update / Stop: lacquered crimson with a gold rim */
+.-hiWGIFEsJs- {
+    background: linear-gradient(180deg, #db2c3c 0%, #ad1626 55%, #7c0f1b 100%) !important;
+    border-radius: 999px !important;
+    border: none !important;
+    box-shadow:
+        inset 0 0 0 1px rgba(236, 209, 144, 0.55),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25),
+        0 10px 24px rgba(0, 0, 0, 0.4),
+        0 4px 16px rgba(200, 32, 47, 0.35) !important;
+    color: #fff4e2 !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45) !important;
+    font-family: var(--sk-font-display) !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    transition: filter 0.15s ease, box-shadow 0.15s ease !important;
+}
+
+.-hiWGIFEsJs-:hover {
+    filter: brightness(1.1) saturate(1.05);
+    box-shadow:
+        inset 0 0 0 1px rgba(236, 209, 144, 0.75),
+        inset 0 1px 0 rgba(255, 255, 255, 0.3),
+        0 12px 28px rgba(0, 0, 0, 0.45),
+        0 4px 22px rgba(234, 69, 82, 0.5) !important;
+}
+
+/* Steam's inner button paints a blue gradient over the crimson wrapper: let the crimson show */
+.-hiWGIFEsJs- .KdVXoRuMVqo-,
+.-hiWGIFEsJs-:hover .KdVXoRuMVqo- {
+    background: transparent !important;
+    background-image: none !important;
+    border-radius: 999px !important;
+    box-shadow: none !important;
+}
+
+/* Games with several editions (Dead by Daylight, etc.): Steam adds a small green
+   arrow next to JOUER. Paint it with the same crimson lacquer and a gold divider. */
+.-hiWGIFEsJs- .HAmKIz4fv-I-,
+.-hiWGIFEsJs-:hover .HAmKIz4fv-I- {
+    background: linear-gradient(180deg, var(--sk-crimson) 0%, var(--sk-crimson-deep) 100%) !important;
+    background-image: linear-gradient(180deg, var(--sk-crimson) 0%, var(--sk-crimson-deep) 100%) !important;
+    border-radius: 0 999px 999px 0 !important;
+    box-shadow: inset 1px 0 0 var(--sk-line-strong) !important;
+}
+
+/* Play circle over a game card on the home shelves (running or hovered game):
+   Steam paints it green; use the same crimson lacquer with a gold rim. */
+.syOmqQrP1-0-.fZsVaGob2qI- {
+    background: radial-gradient(circle at 35% 30%, var(--sk-crimson-bright) 0%, var(--sk-crimson) 55%, var(--sk-crimson-deep) 100%) !important;
+    box-shadow:
+        inset 0 0 0 1px var(--sk-line-strong),
+        0 8px 18px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Sticky bars of the game page (top bar and scrolled header): dark teal glass */
+.Lh7dHPO6x9M- .nXL8r1X8zLo-,
+.Lh7dHPO6x9M- ._1SWAgrbh1FA-,
+._5vCM-W9orgY- .nXL8r1X8zLo-,
+._5vCM-W9orgY- ._1SWAgrbh1FA- {
+    background: linear-gradient(180deg, rgba(8, 19, 24, 0.88) 0%, rgba(5, 12, 16, 0.8) 100%) !important;
+    backdrop-filter: blur(10px) saturate(1.1);
+    border-bottom: 1px solid rgba(201, 164, 92, 0.2) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25) !important;
+}
+
+/* The black backdrop under the game page header becomes a crimson-lit teal veil */
+._5vCM-W9orgY- .PbWfCuawz0Q- {
+    background:
+        radial-gradient(80% 130% at 80% 15%, rgba(200, 32, 47, 0.28) 0%, rgba(200, 32, 47, 0) 58%),
+        linear-gradient(180deg, rgba(11, 28, 34, 0.52) 0%, rgba(5, 11, 15, 0.66) 100%) !important;
+}
+
+/* On every game page, Steam lays a blurred copy of the game's own hero under the
+   header, tinted with that game's colours. Fade it so the theme backdrop and
+   glass stay visible on all game pages, not only on Silksong. */
+._5vCM-W9orgY- img.oAbYPcN6xMk-.ArI6ZTmOyrU- {
+    opacity: 0.1 !important;
+    filter: saturate(0.45) brightness(0.85) !important;
+}
+
+/* Steam paints several game-page cards and buttons solid black; give them the theme's glass and buttons */
+._5vCM-W9orgY- :is(.EbDIB4Z1fD4-, .Mfwu5QaGDfk-, .mfVnvBmTnpI-, .jxUdB556VLE-, .xHIANR30EtQ-, .u0Z54CBaCPE-) {
+    background: linear-gradient(180deg, rgba(12, 27, 33, 0.62) 0%, rgba(6, 14, 18, 0.68) 100%) !important;
+    border-color: rgba(201, 164, 92, 0.24) !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.14) !important;
+}
+
+._5vCM-W9orgY- :is(.EbDIB4Z1fD4-, .Mfwu5QaGDfk-, .mfVnvBmTnpI-, .jxUdB556VLE-) {
+    border-radius: 10px !important;
+}
+
+/* Link buttons of the game page header (Store page, Community hub, ...) */
+._5vCM-W9orgY- .BkYwzsc5k-w- {
+    background: transparent !important;
+    box-shadow: none !important;
+    border-radius: 999px !important;
+}
+
+._5vCM-W9orgY- .BkYwzsc5k-w- ._3SZtknmYAk4- {
+    box-sizing: border-box;
+    background-color: rgba(6, 13, 17, 0.6) !important;
+    border: 1px solid rgba(201, 164, 92, 0.28) !important;
+    border-radius: 999px !important;
+    color: var(--sk-bone-soft) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+._5vCM-W9orgY- .BkYwzsc5k-w-:hover ._3SZtknmYAk4- {
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.34) 0%, rgba(109, 16, 26, 0.42) 100%) !important;
+    border-color: rgba(234, 69, 82, 0.6) !important;
+    color: #fff4e2 !important;
+}
+
+._5vCM-W9orgY- .BkYwzsc5k-w- .ZoCZEWLduxk- {
+    color: inherit !important;
+}
+
+/* "À la une" news ribbon: Steam's blue gradient becomes crimson silk */
+._5vCM-W9orgY- .jOrR968-SXs- {
+    box-sizing: border-box;
+    background: linear-gradient(90deg, rgba(200, 32, 47, 0.92) 0%, rgba(109, 16, 26, 0.6) 34%, rgba(9, 21, 26, 0) 100%) !important;
+    color: var(--sk-bone) !important;
+    font-family: var(--sk-font-display) !important;
+    letter-spacing: 0.08em !important;
+    text-transform: uppercase;
+    padding-left: 12px !important;
+}
+
+._5vCM-W9orgY- .A7rEq-tpG-s- > div:first-child {
+    color: var(--sk-gold-bright) !important;
+}
+
+/* Small tool buttons of the game page header (settings, controller, info, favourite) */
+._5vCM-W9orgY- ._9bDYflwE-1c- {
+    box-sizing: border-box;
+    background-color: rgba(6, 13, 17, 0.56) !important;
+    border-color: rgba(201, 164, 92, 0.3) !important;
+    border-radius: 8px !important;
+    color: var(--sk-bone-soft) !important;
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+._5vCM-W9orgY- ._9bDYflwE-1c-:hover {
+    background-color: rgba(200, 32, 47, 0.3) !important;
+    border-color: rgba(236, 209, 144, 0.55) !important;
+    color: var(--sk-gold-bright) !important;
+}
+
+._5vCM-W9orgY- textarea {
+    background-color: rgba(5, 10, 13, 0.8) !important;
+    border-color: rgba(201, 164, 92, 0.24) !important;
+    border-radius: 6px !important;
+    color: var(--sk-bone) !important;
+}
+
+._5vCM-W9orgY- .DialogButton:not(.-hiWGIFEsJs-) {
+    background: linear-gradient(180deg, rgba(24, 43, 50, 0.95) 0%, rgba(12, 23, 28, 0.95) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(24, 43, 50, 0.95) 0%, rgba(12, 23, 28, 0.95) 100%) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    color: var(--sk-bone) !important;
+    text-shadow: none !important;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+
+._5vCM-W9orgY- .DialogButton:not(.-hiWGIFEsJs-):not(:disabled):hover {
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.32) 0%, rgba(109, 16, 26, 0.42) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(200, 32, 47, 0.32) 0%, rgba(109, 16, 26, 0.42) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(234, 69, 82, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    color: #fff4e2 !important;
+}
+
+/* How Long To Beat box shown on game pages */
+._5vCM-W9orgY- .hltb-info {
+    border-radius: 8px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.28), 0 6px 16px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* achievements progress bar in the game page */
+._179VFY0HtQ8-,
+.DialogProgressBar {
+    background-color: rgba(0, 0, 0, 0.45) !important;
+}
+
+._5vCM-W9orgY- .WIWglS74Z0M- {
+    background-color: rgba(201, 164, 92, 0.16) !important;
+    border-radius: 999px !important;
+}
+
+._5vCM-W9orgY- .kEXFYX9Rzf8-,
+._5vCM-W9orgY- .tfw018uk03s- {
+    background: linear-gradient(90deg, var(--sk-gold) 0%, var(--sk-gold-bright) 100%) !important;
+    border-radius: 999px !important;
+}
+
+/* 'Contenu de la communauté' banner on game pages: Steam blue becomes a crimson ribbon */
+._5vCM-W9orgY- h2.HuknN6Nq7JE {
+    background-image:
+        radial-gradient(circle at 0px 20%, rgba(234, 69, 82, 0.22) 0%, rgba(34, 34, 39, 0) 22%),
+        linear-gradient(180deg, rgba(200, 32, 47, 0.9) 0%, rgba(109, 16, 26, 0.68) 50%, rgba(7, 16, 20, 0.35) 100%) !important;
+    color: var(--sk-bone) !important;
+    border-radius: 4px 4px 0 0 !important;
+    box-shadow: inset 0 1px 0 rgba(236, 209, 144, 0.28) !important;
+}
+
+/* "Back to top of the library" tab at the bottom of the game page */
+.q3O-Z2poN58- .e8-rf3Iuvpw- > div {
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.9) 0%, rgba(109, 16, 26, 0.92) 100%) !important;
+    border: 1px solid rgba(236, 209, 144, 0.32) !important;
+    border-bottom: none !important;
+    border-radius: 8px 8px 0 0 !important;
+    color: #fff4e2 !important;
+    font-family: var(--sk-font-display) !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.07em !important;
+    text-transform: uppercase;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+}
+
+.q3O-Z2poN58- .e8-rf3Iuvpw- > div:hover {
+    filter: brightness(1.12);
+}
+
+/* active page markers */
+._1CKlUMeUypQ- {
+    color: var(--sk-bone) !important;
+}
+
+/* The Hornet layer is added by js/hornets.js. It sits above the panes but
+   below menus and dialogs (z-index in base.css). */

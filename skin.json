@@ -1,0 +1,35 @@
+{
+    "name": "Silksong",
+    "author": "Arya",
+    "description": "A Hollow Knight: Silksong theme for Steam: a silk-and-abyss backdrop (teal night, crimson mist, gold silk threads) behind lightly transparent glass panes, with official peeking Hornet illustrations on the pane edges.",
+    "version": "1.4.0",
+    "github": {
+        "owner": "SaruTeki",
+        "repo_name": "silksong"
+    },
+    "tags": [
+        "Dark",
+        "Crimson",
+        "Transparent",
+        "Silksong"
+    ],
+    "header_image": "https://raw.githubusercontent.com/SaruTeki/silksong/main/images/preview.jpg",
+    "splash_image": "https://raw.githubusercontent.com/SaruTeki/silksong/main/images/preview.jpg",
+    "Patches": [
+        {
+            "MatchRegexString": ".*",
+            "TargetCss": "css/base.css"
+        },
+        {
+            "MatchRegexString": "^Steam$",
+            "TargetCss": "css/library.css",
+            "TargetJs": "js/hornets.js"
+        },
+        {
+            "MatchRegexString": "friendsui-container",
+            "TargetCss": "css/friends.css",
+            "TargetJs": "js/hornets.js"
+        }
+    ],
+    "UseDefaultPatches": true
+}

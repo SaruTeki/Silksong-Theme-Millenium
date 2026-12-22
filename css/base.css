@@ -1,0 +1,561 @@
+@import url("fonts.css");
+
+/* Silksong: tokens, fonts and styles shared by every Steam window. */
+
+:root {
+    --sk-ink: #04080b;
+    --sk-abyss: #071014;
+    --sk-panel: #0a161b;
+    --sk-panel-hi: #0f2027;
+    --sk-line: rgba(201, 164, 92, 0.22);
+    --sk-line-strong: rgba(201, 164, 92, 0.42);
+    --sk-bone: #f4eddc;
+    --sk-bone-soft: #d9d0bb;
+    --sk-dim: #a9b7b3;
+    --sk-muted: #7d908f;
+    --sk-crimson: #c8202f;
+    --sk-crimson-deep: #6d101a;
+    --sk-crimson-bright: #ea4552;
+    --sk-gold: #c9a45c;
+    --sk-gold-bright: #ecd190;
+    --sk-teal: #4fb8bd;
+    --sk-sheen: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    --sk-shadow: 0 14px 36px rgba(0, 0, 0, 0.5);
+    --sk-font-display: "Cinzel", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    --sk-font-ui: "Alegreya Sans", "Segoe UI", "Motiva Sans", Arial, sans-serif;
+
+    --font-family: "Alegreya Sans", "Segoe UI", "Motiva Sans", Arial, sans-serif !important;
+
+    /* Steam's neutral ramp, moved to deep teal and bone. */
+    --color-greyneutral-1: #04080b;
+    --color-greyneutral-2: #061015;
+    --color-greyneutral-3: #091820;
+    --color-greyneutral-4: #0c1e26;
+    --color-greyneutral-5: #10252d;
+    --color-greyneutral-6: #152e37;
+    --color-greyneutral-7: #1d3c46;
+    --color-greyneutral-8: #2a505a;
+    --color-greyneutral-9: #3a646d;
+    --color-greyneutral-10: #5d838a;
+    --color-greyneutral-11: #93acab;
+    --color-greyneutral-12: #d8d3c4;
+}
+
+html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    color-scheme: dark;
+}
+
+::selection {
+    background: rgba(200, 32, 47, 0.62);
+    color: #fff4e2;
+}
+
+/* ---- Scrollbars ---- */
+
+::-webkit-scrollbar {
+    width: 9px !important;
+    height: 9px !important;
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-corner {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb,
+* ::-webkit-scrollbar-thumb {
+    background-color: rgba(201, 164, 92, 0.34) !important;
+    background-image: linear-gradient(180deg, rgba(201, 164, 92, 0.5), rgba(109, 16, 26, 0.7)) !important;
+    border: 2px solid transparent !important;
+    border-radius: 8px !important;
+    background-clip: padding-box !important;
+}
+
+::-webkit-scrollbar-thumb:hover,
+* ::-webkit-scrollbar-thumb:hover {
+    background-image: linear-gradient(180deg, rgba(234, 69, 82, 0.85), rgba(109, 16, 26, 0.9)) !important;
+}
+
+/* ---- Menus ---- */
+
+html._75X6HzwBhoc-,
+html._75X6HzwBhoc- body,
+._75X6HzwBhoc-,
+.YdiQsZuXg2E-,
+.apbdBQdS9vE- {
+    background: transparent !important;
+}
+
+:is(.JFSzUCtMXFw-, .tWKaLgB0owM-) {
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(13, 27, 33, 0.985) 0%, rgba(6, 13, 17, 0.985) 100%) !important;
+    border: none !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 14px 36px rgba(0, 0, 0, 0.55) !important;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+}
+
+html._75X6HzwBhoc- :is(.JFSzUCtMXFw-, .tWKaLgB0owM-) {
+    min-width: 132px !important;
+}
+
+html._75X6HzwBhoc- :is(._76JQCA2LSJ0-, .O19fZ13-A5w-) {
+    padding-top: 7px !important;
+    padding-bottom: 7px !important;
+}
+
+:is(._76JQCA2LSJ0-, .O19fZ13-A5w-, .odv3qL0jKrQ-) {
+    border-top: none !important;
+    border-bottom: none !important;
+    border-radius: 6px !important;
+    color: var(--sk-bone-soft) !important;
+    transition: background-color 0.12s ease, color 0.12s ease !important;
+}
+
+:is(._76JQCA2LSJ0-, .O19fZ13-A5w-, .odv3qL0jKrQ-):hover,
+:is(._76JQCA2LSJ0-, .O19fZ13-A5w-, .odv3qL0jKrQ-):is(._1Zkw8Hwe0PE-, .KeQUqD1Sdrg-) {
+    background: linear-gradient(90deg, rgba(200, 32, 47, 0.34) 0%, rgba(200, 32, 47, 0.12) 100%) !important;
+    color: #fff4e2 !important;
+}
+
+:is(._1PjdoSdI-Ds-, .kn3J3BWkqGc-),
+.TeCmREWVgIQ-,
+.HqQV85GkSvw-,
+.odv3qL0jKrQ-.W3k-lO8dAVk- {
+    width: auto !important;
+    height: 1px !important;
+    min-height: 1px !important;
+    padding: 0 !important;
+    margin: 4px 10px !important;
+    border: none !important;
+    border-radius: 0 !important;
+    background: rgba(201, 164, 92, 0.24) !important;
+    pointer-events: none;
+}
+
+/* ---- Tooltips ---- */
+
+.sT2QLMTaLYc-,
+.DfVfulWxy6w-,
+._5M0GMixIHkM-,
+.OxCNfwcporA-,
+._6EcAt68TpgY-,
+.M7uVqMs0JHM-,
+.usWbR5RpYUc- {
+    background: rgba(6, 13, 17, 0.97) !important;
+    background-image: none !important;
+    border: 1px solid rgba(201, 164, 92, 0.32) !important;
+    border-radius: 6px !important;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5), var(--sk-sheen) !important;
+    color: var(--sk-bone) !important;
+    text-shadow: none !important;
+}
+
+/* ---- Desktop notifications ---- */
+
+.CXb21c2ZXTU- {
+    box-sizing: border-box;
+    background: linear-gradient(180deg, rgba(13, 27, 33, 0.97) 0%, rgba(6, 13, 17, 0.97) 100%) !important;
+    border-radius: 10px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.3), var(--sk-sheen) !important;
+    overflow: hidden;
+}
+
+.FVX0fiKw0DU- {
+    display: none !important;
+}
+
+/* ---- Dialog windows ---- */
+
+html.ModalDialogPopup:not(.MillenniumWindow_Settings):not(.MillenniumWindow_GameProperties),
+html.ModalDialogPopup:not(.MillenniumWindow_Settings):not(.MillenniumWindow_GameProperties) body {
+    background: #060c10 !important;
+}
+
+/* Settings and Game properties share the same haloed glass backdrop */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties),
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) body {
+    background:
+        radial-gradient(110% 80% at 50% 0%, rgba(16, 42, 48, 0.9) 0%, rgba(5, 9, 12, 0) 70%),
+        #05090c !important;
+}
+
+html.ModalDialogPopup:not(.MillenniumWindow_Settings):not(.MillenniumWindow_GameProperties) .DialogContent._DialogLayout,
+html.ModalDialogPopup .qZZ16FPt9vM- {
+    background: linear-gradient(180deg, rgba(11, 24, 29, 0.97) 0%, rgba(6, 13, 17, 0.97) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(11, 24, 29, 0.97) 0%, rgba(6, 13, 17, 0.97) 100%) !important;
+}
+
+html.MillenniumWindow_MainSteamWindow .DialogContent._DialogLayout {
+    background: linear-gradient(180deg, rgba(11, 24, 29, 0.97) 0%, rgba(6, 13, 17, 0.97) 100%) !important;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55), inset 0 0 0 1px rgba(201, 164, 92, 0.28), var(--sk-sheen) !important;
+}
+
+/* ---- Generic Steam buttons and inputs ---- */
+
+.DialogContent .DialogButton,
+:is(.chatUploadContainer, .RoomEffectContainer) .DialogButton,
+.FUKKf8hvFls- .DialogButton {
+    background: linear-gradient(180deg, rgba(24, 43, 50, 0.95) 0%, rgba(12, 23, 28, 0.95) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(24, 43, 50, 0.95) 0%, rgba(12, 23, 28, 0.95) 100%) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    color: var(--sk-bone) !important;
+    text-shadow: none !important;
+    font-family: var(--sk-font-ui);
+    letter-spacing: 0.02em;
+    transition: background-color 0.12s ease, box-shadow 0.12s ease, color 0.12s ease;
+}
+
+.DialogContent .DialogButton:not(:disabled):hover,
+:is(.chatUploadContainer, .RoomEffectContainer) .DialogButton:not(:disabled):hover,
+.FUKKf8hvFls- .DialogButton:not(:disabled):hover {
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.32) 0%, rgba(109, 16, 26, 0.42) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(234, 69, 82, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    color: #fff4e2 !important;
+}
+
+.DialogContent .DialogButton.Primary,
+:is(.chatUploadContainer, .RoomEffectContainer) .DialogButton.Primary,
+.FUKKf8hvFls- .DialogButton.Primary {
+    background: linear-gradient(180deg, #d72a3a 0%, #8f1220 100%) !important;
+    color: #fff4e2 !important;
+    box-shadow: inset 0 0 0 1px rgba(236, 209, 144, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 4px 14px rgba(200, 32, 47, 0.35) !important;
+}
+
+.DialogContent .DialogButton.Primary:not(:disabled):hover,
+:is(.chatUploadContainer, .RoomEffectContainer) .DialogButton.Primary:not(:disabled):hover,
+.FUKKf8hvFls- .DialogButton.Primary:not(:disabled):hover {
+    background: linear-gradient(180deg, #ef4453 0%, #a51626 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(236, 209, 144, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 6px 18px rgba(200, 32, 47, 0.45) !important;
+}
+
+.DialogContent .DialogButton:disabled,
+:is(.chatUploadContainer, .RoomEffectContainer) .DialogButton:disabled,
+.FUKKf8hvFls- .DialogButton.Disabled {
+    opacity: 0.45;
+}
+
+html.ModalDialogPopup input:is([type="text"], [type="password"], [type="search"], :not([type])),
+.DialogContent input:is([type="text"], [type="password"], [type="search"], :not([type])) {
+    background-color: rgba(5, 10, 13, 0.8) !important;
+    border: none !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.24) !important;
+    color: var(--sk-bone) !important;
+}
+
+.DialogContent .DialogCheckbox {
+    border-radius: 4px !important;
+}
+
+/* ---- Steam Settings window and Game properties window ---- */
+
+/* both windows share the same sidebar, page list, glass pane and controls;
+   only the deltas of each window are kept below */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) body {
+    font-family: var(--sk-font-ui) !important;
+}
+
+html.MillenniumWindow_GameProperties body {
+    color: var(--sk-bone-soft) !important;
+}
+
+/* sidebar: deep teal glass with a gold seam */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .OrbQbwXDhqM- {
+    background: linear-gradient(180deg, rgba(8, 21, 26, 0.94) 0%, rgba(4, 10, 13, 0.97) 100%) !important;
+    border-right: 1px solid rgba(201, 164, 92, 0.22) !important;
+    box-shadow: inset -18px 0 30px -22px rgba(0, 0, 0, 0.6) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .HDo1-kQMln0- {
+    color: var(--sk-gold) !important;
+    font-family: var(--sk-font-display) !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.MillenniumWindow_Settings .HDo1-kQMln0- {
+    font-size: 16px !important;
+    letter-spacing: 0.07em !important;
+}
+
+/* game title in the properties window: Cinzel gold, wraps on two lines at most */
+html.MillenniumWindow_GameProperties .HDo1-kQMln0- {
+    font-size: 12.5px !important;
+    line-height: 1.18 !important;
+    letter-spacing: 0.06em !important;
+    overflow: hidden !important;
+}
+
+/* page list */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .rB0bL-tvRQQ- {
+    color: var(--sk-bone-soft) !important;
+    font-family: var(--sk-font-ui) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.02em !important;
+    transition: background 0.12s ease, color 0.12s ease !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .rB0bL-tvRQQ-:hover {
+    background: linear-gradient(90deg, rgba(200, 32, 47, 0.28) 0%, rgba(200, 32, 47, 0.05) 100%) !important;
+    color: #fff4e2 !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .rB0bL-tvRQQ-.mSrabfQ3MsQ- {
+    background: linear-gradient(90deg, rgba(200, 32, 47, 0.95) 0%, rgba(124, 15, 27, 0.82) 62%, rgba(80, 10, 18, 0.45) 100%) !important;
+    color: #fff4e2 !important;
+    box-shadow: inset 3px 0 0 var(--sk-gold-bright) !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* main pane: translucent teal glass over the body glow */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogContentTransition {
+    background: transparent !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogContent._DialogLayout {
+    background: linear-gradient(180deg, rgba(8, 20, 26, 0.62) 0%, rgba(4, 9, 12, 0.84) 100%) !important;
+    box-shadow: inset 1px 0 0 rgba(201, 164, 92, 0.14) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogHeader {
+    color: var(--sk-bone) !important;
+    font-family: var(--sk-font-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .SettingsDialogSubHeader {
+    color: var(--sk-gold) !important;
+    font-family: var(--sk-font-display) !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.03em !important;
+}
+
+/* native solid dark grey rows and cards: dark teal glass with a gold hairline */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) :is(.kwxrGJQL5-4-, .qGe1GQebZIg-) {
+    background: linear-gradient(180deg, rgba(13, 30, 36, 0.8) 0%, rgba(7, 16, 20, 0.86) 100%) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.16) !important;
+}
+
+/* profile strip on the Account page */
+html.MillenniumWindow_Settings .DiM-YEuAiRQ- {
+    color: var(--sk-teal) !important;
+}
+
+html.MillenniumWindow_Settings .-rLUGeiOB5k- {
+    color: var(--sk-muted) !important;
+}
+
+/* dropdowns */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogDropDown {
+    background: rgba(5, 11, 14, 0.82) !important;
+    background-image: none !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.28) !important;
+    color: var(--sk-bone) !important;
+    font-family: var(--sk-font-ui) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogDropDown:not(.Disabled):hover {
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.28) 0%, rgba(109, 16, 26, 0.34) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(200, 32, 47, 0.28) 0%, rgba(109, 16, 26, 0.34) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(234, 69, 82, 0.5) !important;
+    color: #fff4e2 !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogDropDown.Disabled {
+    opacity: 0.5 !important;
+}
+
+/* toggle switches: Steam blue becomes crimson lacquer */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .afIqIzaVohw- .mF7P-GaWW84- {
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.26) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .afIqIzaVohw- .mF7P-GaWW84-::before {
+    background: linear-gradient(180deg, #db2c3c 0%, #931222 100%) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .afIqIzaVohw- .MGJwtg4H5Gw- {
+    background: var(--sk-bone) !important;
+}
+
+/* radio button groups (e.g. Library display size): Steam blue becomes crimson lacquer */
+html.MillenniumWindow_Settings .S-ML1xJ2g6g- {
+    background: transparent !important;
+}
+
+html.MillenniumWindow_Settings .S-ML1xJ2g6g- ._6zj1EJeADnw- {
+    background: linear-gradient(180deg, rgba(13, 30, 36, 0.8) 0%, rgba(7, 16, 20, 0.86) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(13, 30, 36, 0.8) 0%, rgba(7, 16, 20, 0.86) 100%) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.28) !important;
+    color: var(--sk-bone-soft) !important;
+    font-family: var(--sk-font-ui) !important;
+}
+
+html.MillenniumWindow_Settings .S-ML1xJ2g6g- ._6zj1EJeADnw-:hover {
+    box-shadow: inset 0 0 0 1px rgba(234, 69, 82, 0.55) !important;
+    color: #fff4e2 !important;
+}
+
+html.MillenniumWindow_Settings .S-ML1xJ2g6g- ._6zj1EJeADnw-[aria-checked="true"] {
+    background: linear-gradient(180deg, rgba(200, 32, 47, 0.92) 0%, rgba(109, 16, 26, 0.9) 100%) !important;
+    background-image: linear-gradient(180deg, rgba(200, 32, 47, 0.92) 0%, rgba(109, 16, 26, 0.9) 100%) !important;
+    box-shadow: inset 0 0 0 1px rgba(234, 69, 82, 0.6) !important;
+    color: #fff4e2 !important;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* links inside Settings and properties pages */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogContent._DialogLayout a {
+    color: var(--sk-teal) !important;
+}
+
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .DialogContent._DialogLayout a:hover {
+    color: var(--sk-bone) !important;
+}
+
+/* storage usage bar and 'Jeux' legend dot: Steam blue becomes crimson lacquer */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .nyAQUcPMtJk-,
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .W2vYbIemD0c- {
+    background: linear-gradient(90deg, var(--sk-crimson-bright) 0%, var(--sk-crimson) 45%, var(--sk-crimson-deep) 100%) !important;
+}
+
+/* game recording option cards on the 'Enreg. de parties' page */
+:is(html.MillenniumWindow_Settings, html.MillenniumWindow_GameProperties) .lTCTwzSuWec- {
+    background: linear-gradient(180deg, rgba(13, 30, 36, 0.8) 0%, rgba(7, 16, 20, 0.86) 100%) !important;
+    border-radius: 6px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.16) !important;
+}
+
+/* game recording intro panel on the 'Enreg. de parties' page */
+html.MillenniumWindow_Settings ._24Zx17JSvEc- {
+    background: radial-gradient(circle at 50% 30%, rgba(17, 54, 63, 0.96) 0%, rgba(5, 13, 17, 0.98) 100%) !important;
+    border-radius: 8px !important;
+    box-shadow: inset 0 0 0 1px rgba(201, 164, 92, 0.22) !important;
+}
+
+html.MillenniumWindow_Settings ._24Zx17JSvEc- .sFmP4TSsQ6Q- {
+    color: var(--sk-bone) !important;
+    font-family: var(--sk-font-display) !important;
+    letter-spacing: 0.03em !important;
+}
+
+html.MillenniumWindow_Settings ._24Zx17JSvEc- .W3nz0BMsbZA- {
+    color: var(--sk-gold-bright) !important;
+    font-family: var(--sk-font-ui) !important;
+}
+
+html.MillenniumWindow_Settings .o-AemyQqSJI- {
+    background: linear-gradient(180deg, #db2c3c 0%, #931222 100%) !important;
+}
+
+/* ---- Game properties window: own touches ---- */
+
+/* title bar: transparent over the glass, bone icons, gold hover, crimson close */
+html.MillenniumWindow_GameProperties .TitleBar.title-area {
+    background: transparent !important;
+}
+
+html.MillenniumWindow_GameProperties .TitleBar .title-area-highlight {
+    display: none !important;
+}
+
+html.MillenniumWindow_GameProperties .TitleBar .title-area-icon {
+    color: var(--sk-bone-soft) !important;
+    border-radius: 6px !important;
+}
+
+html.MillenniumWindow_GameProperties .TitleBar .title-area-icon:hover {
+    background: rgba(201, 164, 92, 0.18) !important;
+    color: var(--sk-gold-bright) !important;
+}
+
+html.MillenniumWindow_GameProperties .TitleBar .title-area-icon.closeButton:hover {
+    background: rgba(200, 32, 47, 0.85) !important;
+    color: #fff4e2 !important;
+}
+
+html.MillenniumWindow_GameProperties .dJXaNmBy-Ag- {
+    background: transparent !important;
+}
+
+html.MillenniumWindow_GameProperties .GtIfhcGyDJI- {
+    color: var(--sk-dim) !important;
+    font-family: var(--sk-font-ui) !important;
+}
+
+/* warm bone labels inside the glass cards */
+html.MillenniumWindow_GameProperties :is(.kwxrGJQL5-4-, .qGe1GQebZIg-) {
+    color: var(--sk-bone) !important;
+}
+
+/* text fields */
+html.MillenniumWindow_GameProperties .DialogContent input {
+    font-family: var(--sk-font-ui) !important;
+}
+
+html.MillenniumWindow_GameProperties .DialogContent input::placeholder {
+    color: var(--sk-muted) !important;
+}
+
+/* free space hint ("79.15 MB disponibles") */
+html.MillenniumWindow_GameProperties .XFZzei7uqFw- {
+    color: var(--sk-teal) !important;
+}
+
+/* ---- Look of the Hornet decorations (official peeking renders) ---- */
+
+.sk-decor-layer {
+    position: fixed !important;
+    inset: 0 !important;
+    z-index: 25 !important;
+    overflow: hidden !important;
+    pointer-events: none !important;
+    user-select: none !important;
+}
+
+.sk-hornet {
+    position: absolute !important;
+    display: block !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    opacity: 0;
+    pointer-events: none !important;
+    user-select: none !important;
+    filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.55));
+}
+
+.sk-hornet.sk-ready {
+    opacity: 1;
+}
+
+.sk-hornet.sk-missing {
+    display: none !important;
+}
+
+.sk-hornet > img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    object-fit: contain !important;
+    pointer-events: none !important;
+    user-select: none !important;
+    -webkit-user-drag: none !important;
+}
+
+
