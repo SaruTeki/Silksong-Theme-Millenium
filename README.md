@@ -1,94 +1,94 @@
 # Silksong
 
-**La soie et l'abîme habillent votre bibliothèque Steam.**
+**Silk and abyss dress up your Steam library.**
 
-Thème Steam pour [Millennium](https://steambrew.app/), inspiré de **Hollow Knight: Silksong**.
+A Steam theme for [Millennium](https://steambrew.app/), inspired by **Hollow Knight: Silksong**.
 
-[Page de présentation](https://saruteki.github.io/silksong/) · [Télécharger silksong-theme.zip](https://github.com/SaruTeki/silksong/raw/main/silksong-theme.zip) · [Installation](#installation) · [Après une mise à jour Steam](#après-une-mise-à-jour-steam)
+[Showcase page](https://saruteki.github.io/silksong/) · [Download silksong-theme.zip](https://github.com/SaruTeki/silksong/raw/main/silksong-theme.zip) · [Installation](#installation) · [After a Steam update](#after-a-steam-update)
 
-`Steam` `Millennium` `Thème 1.4.0` `Polices incluses` `Thème de fan non officiel`
+`Steam` `Millennium` `Theme 1.4.0` `Fonts included` `Unofficial fan theme`
 
-![Aperçu du thème Silksong : la bibliothèque Steam en verre sarcelle, avec les Hornet sur les panneaux](images/preview.jpg)
+![Silksong theme preview: the Steam library in teal glass, with Hornet peeking over the panels](images/preview.jpg)
 
-Silksong remplace le fond de la bibliothèque par une peinture « soie et abîme » — nuit sarcelle, brume cramoisie, fils de soie dorés — et pose du verre teinté sur les panneaux, les cartes et les fenêtres. Deux illustrations officielles de Hornet passent la tête par-dessus les rebords, et les fenêtres Amis, chat, Réglages Steam et Propriétés du jeu partagent les mêmes couleurs : sarcelle abysse, cramoisi laqué, or antique et os.
+Silksong replaces the library background with a silk-and-abyss painting — teal night, crimson mist, golden silk threads — and lays tinted glass over panels, cards and windows. Two official Hornet illustrations peek over the edges, and the Friends, chat, Steam Settings and Game Properties windows share the same colours: abyssal teal, lacquered crimson, antique gold and bone.
 
-## Ce que le thème change
+## What the theme changes
 
-| Bibliothèque | Fenêtres | Finitions |
+| Library | Windows | Finishing touches |
 | --- | --- | --- |
-| Fond vectoriel « soie et abîme » | Amis : fond, en-tête, favoris et lignes d'amis | Barre du haut en verre, onglet actif cramoisi |
-| Barre latérale et panneau principal en verre teinté | Chat : onglets, messages, saisie et bouton d'envoi | Menus, infobulles, notifications et dialogues à bordure dorée |
-| Pages de jeux : bouton Jouer cramoisi, ruban « À la une », succès dorés | Réglages Steam et Propriétés du jeu : barre latérale, onglet actif, cartes, interrupteurs, boutons radio et listes | Titres en Cinzel, interface en Alegreya Sans |
+| Silk-and-abyss vector backdrop | Friends: backdrop, header, favourites and friend rows | Glass top bar with a crimson active tab |
+| Glass sidebar and main pane | Chat: tabs, messages, input and send button | Menus, tooltips, notifications and dialogs with golden borders |
+| Game pages: crimson Play button, Featured ribbon, golden achievements | Steam Settings and Game Properties: sidebar, active tab, cards, switches, radio buttons and lists | Cinzel titles, Alegreya Sans interface |
 
-- **Les Hornet** : Hornet de face (48 px) sur le coin haut droit de la barre latérale de la Bibliothèque, Hornet penchée (55 px) sur le coin haut droit du panneau principal, Hornet de face (44 px) sur le bord bas des favoris de la fenêtre Amis. Elles ne prennent pas les clics et s'adaptent à la taille de la fenêtre.
-- **Toutes les pages de jeux** : le fond flou natif est atténué pour laisser le thème visible. Le contenu sous le bandeau reste visible même avec le plugin Hide What's New activé, sans modifier ce plugin.
-- **Boutique et Communauté** : ces pages web Steam gardent leurs propres couleurs ; le thème habille la barre du haut, les menus et les dialogues autour.
-- **Réglages et Propriétés** : les règles communes aux deux fenêtres sont fusionnées dans `css/base.css` ; chaque fenêtre garde ses retouches propres.
+- **The Hornets**: front-facing Hornet (48 px) on the top-right corner of the Library sidebar, leaning Hornet (55 px) on the top-right corner of the main pane, front-facing Hornet (44 px) on the bottom edge of the Friends favourites. They never take clicks and adapt to the window size.
+- **Every game page**: the native blurred backdrop is softened so the theme can show. Content below the header stays visible even with the Hide What's New plugin enabled, without changing the plugin.
+- **Store and Community**: these Steam web pages keep their own colours; the theme dresses the top bar, menus and dialogs around them.
+- **Settings and Properties**: rules shared by both windows are merged in `css/base.css`; each window keeps its own touches.
 
 ## Installation
 
-1. Décompresser `silksong-theme.zip` dans `Steam/millennium/themes/` : l'archive contient déjà le dossier `silksong/`. Pour suivre les mises à jour du dépôt, cloner plutôt celui-ci sous ce nom : `git clone https://github.com/SaruTeki/silksong.git silksong`.
-2. Dans Steam : **Millennium > Paramètres > Thèmes**, choisir **Silksong**, puis recharger l'interface quand Steam le propose.
-   - Raccourci : ouvrir `steam://millennium/settings/themes/enable/silksong` (menu Démarrer, ou `steam.exe steam://millennium/settings/themes/enable/silksong`).
+1. Unzip `silksong-theme.zip` into `Steam/millennium/themes/`: the archive already contains the `silksong/` folder. To follow repository updates, clone the repository under that name instead: `git clone https://github.com/SaruTeki/silksong.git silksong`.
+2. In Steam: **Millennium > Settings > Themes**, choose **Silksong**, then reload the interface when Steam asks.
+   - Shortcut: open `steam://millennium/settings/themes/enable/silksong` (Start menu, or `steam.exe steam://millennium/settings/themes/enable/silksong`).
 
-## Désactivation
+## Disabling
 
-Dans **Millennium > Paramètres > Thèmes**, choisir le thème par défaut ou Lumina, puis recharger l'interface. Rien d'autre n'est modifié dans Steam.
+In **Millennium > Settings > Themes**, choose the default theme, then reload the interface. Nothing else is changed in Steam.
 
-## Après une mise à jour Steam
+## After a Steam update
 
-Steam met parfois à jour son interface et renomme les classes CSS de ses fenêtres. Une partie de l'habillage peut alors disparaître jusqu'à ce que le thème soit adapté. Pour le savoir vite, le thème fournit un outil de contrôle : `tools/check-theme.js`.
+Steam sometimes updates its interface and renames the CSS classes of its windows. Part of the look may then vanish until the theme is updated. To find out quickly, the theme ships a check tool: `tools/check-theme.js`.
 
-1. Ouvrir Steam avec le thème Silksong actif.
-2. Dans un terminal, dans le dossier du thème, lancer :
+1. Open Steam with the Silksong theme active.
+2. In a terminal, in the theme folder, run:
 
    ```
    node tools/check-theme.js
    ```
 
-   Node.js 22 ou plus récent est nécessaire. Si le débogage distant de Millennium utilise un autre port que 8080 : `node tools/check-theme.js --port 8081` (ou la variable `STEAM_CDP_PORT`).
-3. Lire les lignes : `[OK]`, `[ÉCHEC]` ou `[IGNORÉ]`. Un `[IGNORÉ]` n'est pas une erreur (élément absent de la vue actuelle, fenêtre fermée). Le script ne modifie rien dans Steam et renvoie le code de sortie 1 dès qu'un contrôle échoue.
+   Node.js 22 or newer is required. If Millennium's remote debugging uses another port than 8080: `node tools/check-theme.js --port 8081` (or the `STEAM_CDP_PORT` variable).
+3. Read the lines: `[OK]`, `[FAIL]` or `[SKIPPED]`. A `[SKIPPED]` line is not an error (element absent from the current view, window closed). The script changes nothing in Steam and exits with code 1 as soon as a check fails.
 
-Le script lit les styles calculés dans Steam (port de débogage distant, 127.0.0.1:8080) et vérifie : les variables et la police du thème, le fond « soie et abîme », la barre latérale en verre, les Hornet, les étagères de l'accueil et leur masque, la page de jeu (bouton cramoisi, masque du bandeau, contenu visible), le « Résumé post-partie », et, si elles sont ouvertes, les fenêtres Amis, chat, Propriétés du jeu et Réglages.
+The script reads computed styles inside Steam (remote debugging port, 127.0.0.1:8080) and checks: the theme variables and font, the silk-and-abyss backdrop, the glass sidebar, the Hornets, the home shelves and their mask, the game page (crimson button, header mask, visible content), the "Post-Game Summary", and, when open, the Friends, chat, Game Properties and Settings windows.
 
-Si un `[ÉCHEC]` apparaît après une mise à jour : redémarrer Steam une fois, puis relancer le contrôle. Si l'échec persiste, une classe Steam a changé ; il faut la retrouver dans les fichiers de Steam (`Steam/steamui/`, dossier `css/` pour les feuilles de style) et la remplacer dans `css/library.css`, `css/base.css` ou `css/friends.css`. Par exemple, si « Fond « soie et abîme » » échoue, la classe du fond (`.sVA9AvgOey4-`) n'est plus la bonne.
+If a `[FAIL]` appears after an update: restart Steam once, then run the check again. If the failure persists, a Steam class has changed; find it in Steam's files (`Steam/steamui/`, `css/` folder for stylesheets) and replace it in `css/library.css`, `css/base.css` or `css/friends.css`. For example, if "Silk-and-abyss backdrop" fails, the backdrop class (`.sVA9AvgOey4-`) is no longer the right one.
 
-## Compatibilité
+## Compatibility
 
-- Prévoir Millennium et l'interface Bibliothèque récente de Steam (barre du haut sur deux rangées).
-- Le thème est indépendant de Lumina : il ne charge aucun de ses fichiers.
-- Les pages Boutique et Communauté sont des pages web Steam : elles gardent leurs propres couleurs bleu marine. L'habillage du thème (barre du haut, barre du bas, menus, infobulles, barres de défilement et fenêtres de dialogue) s'applique autour.
-- Le plugin Hide What's New, s'il est activé, continue de masquer sa section « Nouveautés » dans l'accueil de la Bibliothèque ; le thème empêche seulement son masquage erroné du contenu des pages de jeux.
-- Testé sur Steam / Millennium avec l'accueil de la Bibliothèque, la page Silksong, la page d'autres jeux (Dead by Daylight), la fenêtre Réglages Steam (Compte, Téléchargements, Interface, Bibliothèque, Stockage, En jeu, Notifications), la fenêtre Propriétés du jeu, la fenêtre de chat, la liste de contacts, la Boutique et la Communauté.
+- Requires Millennium and Steam's recent Library interface (two-row top bar).
+- The theme embeds its own fonts and loads no remote files.
+- The Store and Community pages are Steam web pages: they keep their own navy colours. The theme's look (top bar, bottom bar, menus, tooltips, scrollbars and dialogs) applies around them.
+- The Hide What's New plugin, when enabled, still hides its "What's New" section on the Library home; the theme only prevents its wrong masking of game page content.
+- Tested on Steam / Millennium with the Library home, the Silksong page, other game pages (Dead by Daylight), the Steam Settings window (Account, Downloads, Interface, Library, Storage, In Game, Notifications), the Game Properties window, the chat window, the friends list, the Store and the Community.
 
-## Contenu
+## Contents
 
 ```
 silksong/
-  skin.json               configuration Millennium (thème, images, patches)
-  README.md               ce fichier
-  css/base.css            variables, polices, menus, infobulles, boutons, réglages Steam, propriétés du jeu, Hornet
-  css/fonts.css           déclarations @font-face locales
-  css/library.css         fenêtre principale : fond, barre du haut, panneaux, accueil, page de jeu
-  css/friends.css         fenêtres Amis et chat
-  friends.custom.css      fichier vide (évite un 404 ; les fenêtres Amis et chat sont stylées par css/friends.css)
-  friends.custom.js       fichier vide (évite un 404 ; aucun script perso pour la fenêtre Amis)
-  libraryroot.custom.css  fichier vide (évite un 404 dans la fenêtre Réglages)
-  libraryroot.custom.js   fichier vide (évite un 404 dans la fenêtre Réglages)
-  js/hornets.js           placement des Hornet
-  tools/check-theme.js    contrôle rapide du thème (à lancer avec Node.js ; voir « Après une mise à jour Steam »)
+  skin.json               Millennium configuration (theme, images, patches)
+  README.md               this file
+  css/base.css            variables, fonts, menus, tooltips, buttons, Steam settings, game properties, Hornet
+  css/fonts.css           local @font-face declarations
+  css/library.css         main window: backdrop, top bar, panels, home, game page
+  css/friends.css         Friends and chat windows
+  friends.custom.css      empty file (avoids a 404; Friends and chat windows are styled by css/friends.css)
+  friends.custom.js       empty file (avoids a 404; no custom script for the Friends window)
+  libraryroot.custom.css  empty file (avoids a 404 in the Settings window)
+  libraryroot.custom.js   empty file (avoids a 404 in the Settings window)
+  js/hornets.js           Hornet placement
+  tools/check-theme.js    quick theme check (run with Node.js; see "After a Steam update")
   images/
-    backdrop.svg          fond « soie et abîme » (vectoriel)
-    hornet-peek-front.webp Hornet officielle de face qui passe la tête par-dessus un bord
-    hornet-peek-lean.webp  Hornet officielle penchée qui passe la tête par-dessus un bord
-    preview.jpg           aperçu du thème
-  fonts/                  Cinzel et Alegreya Sans (woff2, latin + latin-ext) et licences OFL
-docs/                     page de présentation (GitHub Pages), hors archive du thème
-silksong-theme.zip        archive prête à décompresser dans Steam/millennium/themes/
+    backdrop.svg          silk-and-abyss backdrop (vector)
+    hornet-peek-front.webp official front-facing Hornet peeking over an edge
+    hornet-peek-lean.webp  official leaning Hornet peeking over an edge
+    preview.jpg           theme preview
+  fonts/                  Cinzel and Alegreya Sans (woff2, latin + latin-ext) and OFL licences
+docs/                     showcase page (GitHub Pages), not part of the theme archive
+silksong-theme.zip        archive ready to unzip into Steam/millennium/themes/
 ```
 
-## Crédits
+## Credits
 
-- Thème créé par **Arya** (SaruTeki) pour son usage personnel. Thème de fan non officiel.
-- **Hollow Knight: Silksong** et **Hornet** appartiennent à **Team Cherry**. Les deux illustrations de Hornet qui passent la tête par-dessus un bord sont les visuels officiels fournis pour ce thème.
-- Polices : **Cinzel** (Natanael Gama) et **Alegreya Sans** (Huerta Tipográfica), sous licence SIL Open Font License 1.1 (voir `fonts/OFL-Cinzel.txt` et `fonts/OFL-AlegreyaSans.txt`).
+- Theme created by **SaruTeki** for personal use. Unofficial fan theme.
+- **Hollow Knight: Silksong** and **Hornet** belong to **Team Cherry**. The two Hornet illustrations peeking over an edge are the official artwork provided for this theme.
+- Fonts: **Cinzel** (Natanael Gama) and **Alegreya Sans** (Huerta Tipográfica), under SIL Open Font License 1.1 (see `fonts/OFL-Cinzel.txt` and `fonts/OFL-AlegreyaSans.txt`).

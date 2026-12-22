@@ -1,11 +1,11 @@
-/* Silksong — petite mécanique de la page de présentation (aucune dépendance). */
+/* Silksong — small showcase page mechanics (no dependency). */
 (() => {
   "use strict";
 
   const $ = (selector, root = document) => root.querySelector(selector);
   const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
 
-  /* Barre du haut : ombre légère dès que la page défile. */
+  /* Top bar: light shadow once the page scrolls. */
   const bar = $(".topbar");
   const onScroll = () => {
     if (bar) bar.classList.toggle("is-scrolled", window.scrollY > 14);
@@ -13,8 +13,8 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* Apparition douce des blocs au défilement. Sans script, tout reste visible :
-     la classe `js` n'est posée que lorsque l'observation démarre. */
+  /* Soft reveal of blocks on scroll. Without script everything stays visible:
+     the `js` class is only set once observation starts. */
   const reveals = $$(".reveal");
   const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (reveals.length) {
@@ -39,7 +39,7 @@
     }
   }
 
-  /* Copie dans le presse-papiers : pastilles de couleur et raccourcis. */
+  /* Copy to clipboard: colour swatches and shortcuts. */
   const toast = $("#toast");
   let toastTimer = 0;
 
@@ -58,7 +58,7 @@
         return true;
       }
     } catch (_) {
-      /* on essaie la méthode de secours */
+      /* try the fallback below */
     }
     try {
       const area = document.createElement("textarea");
@@ -81,14 +81,14 @@
     el.addEventListener("click", async () => {
       const value = el.getAttribute("data-copy") || "";
       const ok = await copyText(value);
-      say(ok ? "Copié : " + value : "Copie impossible — sélectionnez le texte à la main.");
+      say(ok ? "Copied: " + value : "Copy failed — please select the text by hand.");
 
       if (!ok) return;
       if (el.classList.contains("copy-line")) {
         const label = $("span", el);
         if (label) {
           if (!el.dataset.label) el.dataset.label = label.textContent;
-          label.textContent = "Copié";
+          label.textContent = "Copied";
           el.classList.add("is-copied");
           window.setTimeout(() => {
             label.textContent = el.dataset.label;

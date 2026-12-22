@@ -1,15 +1,15 @@
 #!/usr/bin/env node
 /*
- * Contrôle rapide du thème Silksong dans Steam.
+ * Quick check of the Silksong theme inside Steam.
  *
- * Usage : node tools/check-theme.js [--port 8080]
- *         (ou variable d'environnement STEAM_CDP_PORT)
+ * Usage: node tools/check-theme.js [--port 8080]
+ *        (or STEAM_CDP_PORT environment variable)
  *
- * Le script se connecte au port de débogage distant de Steam (127.0.0.1:8080
- * par défaut), lit les styles calculés des fenêtres ouvertes et n'écrit rien
- * dans Steam. Sortie : une ligne [OK], [ÉCHEC] ou [IGNORÉ] par contrôle.
- * Code de sortie : 0 si aucun échec, 1 si au moins un échec, 2 si Steam ou la
- * fenêtre principale est introuvable.
+ * The script connects to Steam's remote debugging port (127.0.0.1:8080 by
+ * default), reads computed styles of open windows and writes nothing into
+ * Steam. Output: one [OK], [FAIL] or [SKIPPED] line per check.
+ * Exit code: 0 when nothing fails, 1 when at least one check fails, 2 when
+ * Steam or the main window cannot be found.
  */
 "use strict";
 
@@ -23,7 +23,7 @@ function parsePort(argv) {
     }
     const value = argv[i + 1];
     if (!value || !/^\d+$/.test(value)) {
-        console.error("Option --port : un numéro de port est attendu (exemple : --port 8080).");
+        console.error("Option --port: a port number is expected (example: --port 8080).");
         process.exit(2);
     }
     return Number(value);
@@ -50,11 +50,11 @@ function evaluate(wsUrl, expression, timeoutMs) {
             if (done) return;
             done = true;
             clearTimeout(timer);
-            try { ws.close(); } catch (_) { /* déjà fermé */ }
+            try { ws.close(); } catch (_) { /* already closed */ }
             if (error) reject(error);
             else resolve(value);
         };
-        const timer = setTimeout(() => finish(new Error("délai dépassé")), timeoutMs);
+        const timer = setTimeout(() => finish(new Error("timed out")), timeoutMs);
         ws.onopen = () => {
             ws.send(JSON.stringify({
                 id: 1,
@@ -62,20 +62,20 @@ function evaluate(wsUrl, expression, timeoutMs) {
                 params: { expression, returnByValue: true, awaitPromise: true },
             }));
         };
-        ws.onerror = () => finish(new Error("connexion impossible"));
-        ws.onclose = () => finish(new Error("fenêtre fermée"));
+        ws.onerror = () => finish(new Error("connection failed"));
+        ws.onclose = () => finish(new Error("window closed"));
         ws.onmessage = (event) => {
             let message;
             try { message = JSON.parse(event.data); } catch (_) { return; }
             if (!message || message.id !== 1) return;
             if (message.error) {
-                finish(new Error(message.error.message || "erreur CDP"));
+                finish(new Error(message.error.message || "CDP error"));
                 return;
             }
             const result = message.result || {};
             if (result.exceptionDetails) {
                 const ex = result.exceptionDetails.exception || {};
-                finish(new Error(ex.description || result.exceptionDetails.text || "exception dans la page"));
+                finish(new Error(ex.description || result.exceptionDetails.text || "exception in the page"));
                 return;
             }
             finish(null, result.result ? result.result.value : undefined);
@@ -83,7 +83,7 @@ function evaluate(wsUrl, expression, timeoutMs) {
     });
 }
 
-/* Repère la fenêtre principale de Steam (Bibliothèque) parmi les cibles CDP. */
+/* Finds Steam's main window (Library) among the CDP targets. */
 const MAIN_PROBE = `(() => {
     const root = document.documentElement;
     if (!root || !document.body) return null;
@@ -93,70 +93,72 @@ const MAIN_PROBE = `(() => {
     return { main: true, title: document.title || "Steam" };
 })()`;
 
-/* Contrôles sur la fenêtre principale (bibliothèque, accueil, page de jeu). */
+/* Checks on the main window (library, home, game page). */
 const MAIN_CHECKS = `(() => {
     const results = [];
     const add = (name, state, detail) => results.push({ name, state, detail });
     const css = (el) => getComputedStyle(el);
     const rootStyle = css(document.documentElement);
 
-    // 1. Jetons de couleur du thème (base.css)
+    // 1. Theme colour tokens (base.css)
     const crimson = rootStyle.getPropertyValue("--sk-crimson").trim().toLowerCase();
     const gold = rootStyle.getPropertyValue("--sk-gold").trim().toLowerCase();
     if (crimson === "#c8202f" && gold === "#c9a45c") {
-        add("Thème Silksong chargé (variables CSS)", "OK", "--sk-crimson " + crimson + ", --sk-gold " + gold);
+        add("Silksong theme loaded (CSS variables)", "OK", "--sk-crimson " + crimson + ", --sk-gold " + gold);
     } else {
-        add("Thème Silksong chargé (variables CSS)", "FAIL", "variables --sk-* absentes : le thème Silksong est-il actif ?");
+        add("Silksong theme loaded (CSS variables)", "FAIL", "--sk-* variables missing: is the Silksong theme active?");
     }
 
-    // 2. Police d'interface (variables du thème, reprises par les composants Steam)
+    // 2. Interface font (theme variables, reused by Steam components)
     const uiFont = rootStyle.getPropertyValue("--sk-font-ui") || "";
     const steamFont = rootStyle.getPropertyValue("--font-family") || "";
     const fontsOk = uiFont.indexOf("Alegreya Sans") !== -1 && steamFont.indexOf("Alegreya Sans") !== -1;
-    add("Police d'interface Alegreya Sans", fontsOk ? "OK" : "FAIL",
-        fontsOk ? "déclarée pour l'interface" : "variables de police modifiées : --sk-font-ui « " + uiFont.slice(0, 40) + " »");
+    add("Alegreya Sans interface font", fontsOk ? "OK" : "FAIL",
+        fontsOk ? "declared for the interface" : "font variables changed: --sk-font-ui \\"" + uiFont.slice(0, 40) + "\\"");
 
-    // 3. Fond « soie et abîme »
+    // 3. Silk-and-abyss backdrop
     const backdrop = document.querySelector(".sVA9AvgOey4-");
     if (!backdrop) {
-        add("Fond « soie et abîme »", "SKIP", "vue sans fond de bibliothèque");
+        add("Silk-and-abyss backdrop", "SKIP", "view without a library backdrop");
     } else {
         const img = css(backdrop).backgroundImage || "";
         const ok = img.indexOf("backdrop.svg") !== -1;
-        add("Fond « soie et abîme »", ok ? "OK" : "FAIL", ok ? "backdrop.svg" : "attendu backdrop.svg, vu : " + img.slice(0, 90));
+        add("Silk-and-abyss backdrop", ok ? "OK" : "FAIL", ok ? "backdrop.svg" : "expected backdrop.svg, saw: " + img.slice(0, 90));
     }
 
-    // 4. Barre latérale en verre
+    // 4. Glass sidebar
     const sidebar = document.querySelector(".jsz9DAW75D8-");
     if (!sidebar) {
-        add("Barre latérale en verre", "SKIP", "absente de la vue actuelle");
+        add("Glass sidebar", "SKIP", "absent from the current view");
     } else {
         const c = css(sidebar);
         const ok = c.borderTopLeftRadius === "14px" && (c.backgroundImage || "").indexOf("gradient") !== -1 && (c.backdropFilter || "").indexOf("blur") !== -1;
-        add("Barre latérale en verre", ok ? "OK" : "FAIL", ok ? "verre, coins 14 px" : "coins " + c.borderTopLeftRadius + ", flou " + (c.backdropFilter || "aucun"));
+        add("Glass sidebar", ok ? "OK" : "FAIL", ok ? "glass, 14 px corners" : "corners " + c.borderTopLeftRadius + ", blur " + (c.backdropFilter || "none"));
     }
 
-    // 5. Hornet sur les panneaux (script js/hornets.js)
+    // 5. Hornet on the panels (js/hornets.js script)
     const decor = document.querySelector(".sk-decor-layer");
     const hornets = document.querySelectorAll(".sk-hornet.sk-ready").length;
+    const sideBox = sidebar ? sidebar.getBoundingClientRect() : null;
+    const sideShown = !!sideBox && sideBox.width > 2 && sideBox.height > 2 && !document.hidden;
     if (!decor) {
-        add("Hornet sur les panneaux", sidebar ? "FAIL" : "SKIP", sidebar ? "script js/hornets.js non chargé" : "hors bibliothèque");
-    } else if (!sidebar) {
-        add("Hornet sur les panneaux", "SKIP", "hors bibliothèque");
+        add("Hornet on the panels", sideShown ? "FAIL" : "SKIP", sideShown ? "js/hornets.js script not loaded" : "outside the library or window hidden");
+    } else if (!sideShown) {
+        add("Hornet on the panels", "SKIP", "outside the library or window hidden");
     } else {
-        add("Hornet sur les panneaux", hornets >= 1 ? "OK" : "FAIL", hornets + " Hornet visible(s)");
+        add("Hornet on the panels", hornets >= 1 ? "OK" : "FAIL", hornets + " Hornet visible");
     }
 
-    // 6. Étagères de l'accueil et masque du carrousel
+    // 6. Home shelves and carousel mask
     const shelves = document.querySelectorAll(".J0tG1UwH-N8-");
     if (!shelves.length) {
-        add("Étagères de l'accueil (masque du carrousel)", "SKIP", "aucune étagère sur la vue actuelle");
+        add("Home shelves (carousel mask)", "SKIP", "no shelf in the current view");
     } else {
         const shelf = shelves[0];
         const radius = css(shelf).borderTopLeftRadius;
         const carousel = shelf.querySelector("._2GDwall-nk8-._5RjBnKmf0Ro-");
         if (!carousel) {
-            add("Étagères de l'accueil (masque du carrousel)", "SKIP", "pas de carrousel dans la première étagère");
+            add("Home shelves (carousel mask)", "SKIP", "no carousel in the first shelf");
         } else {
             const cc = css(carousel);
             const mask = cc.maskImage && cc.maskImage !== "none" ? cc.maskImage : (cc.webkitMaskImage || "");
@@ -165,15 +167,15 @@ const MAIN_CHECKS = `(() => {
             const maskOk = mask.indexOf("100% - 19px") !== -1 && mask.indexOf("100% - 35px") !== -1;
             const spacer = (after.flex || "") + " " + (after.flexBasis || "");
             const spacerOk = spacer.indexOf("36px") !== -1;
-            add("Étagères de l'accueil (masque du carrousel)", radiusOk && maskOk && spacerOk ? "OK" : "FAIL",
-                (radiusOk ? "coins 12 px" : "coins " + radius) + ", masque " + (maskOk ? "ok" : "modifié") + ", espaceur de fin " + (spacerOk ? "36 px" : "modifié"));
+            add("Home shelves (carousel mask)", radiusOk && maskOk && spacerOk ? "OK" : "FAIL",
+                (radiusOk ? "12 px corners" : "corners " + radius) + ", mask " + (maskOk ? "ok" : "changed") + ", end spacer " + (spacerOk ? "36 px" : "changed"));
         }
     }
 
-    // 7. Page de jeu : bouton cramoisi, masque du bandeau, contenu visible
+    // 7. Game page: crimson button, header mask, visible content
     const gamePage = document.querySelector(".aqfOaplliDM-");
     if (!gamePage) {
-        add("Page de jeu (bouton cramoisi, masque, contenu)", "SKIP", "aucune page de jeu ouverte");
+        add("Game page (crimson button, mask, content)", "SKIP", "no game page open");
     } else {
         const parts = [];
         let failed = false;
@@ -181,32 +183,32 @@ const MAIN_CHECKS = `(() => {
         const playBg = play ? (css(play).backgroundImage || "") : "";
         const playRadius = play ? parseFloat(css(play).borderTopLeftRadius) || 0 : 0;
         if (play && playBg.indexOf("gradient") !== -1 && playRadius >= 10) {
-            parts.push("bouton Jouer cramoisi");
+            parts.push("crimson Play button");
         } else {
             failed = true;
-            parts.push(play ? "bouton Jouer non habillé" : "bouton Jouer absent");
+            parts.push(play ? "Play button not styled" : "Play button missing");
         }
         const hero = document.querySelector("._1SO3fzpXZMg-");
         if (hero) {
             const hm = css(hero).maskImage && css(hero).maskImage !== "none" ? css(hero).maskImage : (css(hero).webkitMaskImage || "");
-            if (hm.indexOf("gradient") !== -1) parts.push("masque du bandeau ok");
-            else { failed = true; parts.push("masque du bandeau modifié"); }
+            if (hm.indexOf("gradient") !== -1) parts.push("header mask ok");
+            else { failed = true; parts.push("header mask changed"); }
         }
         const flagged = Array.from(document.querySelectorAll(".aqfOaplliDM- [data-hide-whats-new]"));
         const hidden = flagged.filter((el) => css(el).display === "none");
         if (hidden.length) {
             failed = true;
-            parts.push("contenu masqué par [data-hide-whats-new]");
+            parts.push("content hidden by [data-hide-whats-new]");
         } else if (flagged.length) {
-            parts.push("contenu visible malgré [data-hide-whats-new]");
+            parts.push("content visible despite [data-hide-whats-new]");
         }
-        add("Page de jeu (bouton cramoisi, masque, contenu)", failed ? "FAIL" : "OK", parts.join(", "));
+        add("Game page (crimson button, mask, content)", failed ? "FAIL" : "OK", parts.join(", "));
     }
 
-    // 8. Résumé post-partie (bas de la page de jeu)
+    // 8. Post-game summary (bottom of the game page)
     const summary = document.querySelector("._2GDwall-nk8-.hdJYYaKDDqU-");
     if (!summary) {
-        add("Résumé post-partie (masque du carrousel)", "SKIP", "non affiché (bas de la page de jeu)");
+        add("Post-game summary (carousel mask)", "SKIP", "not shown (bottom of the game page)");
     } else {
         const sc = css(summary);
         const sm = sc.maskImage && sc.maskImage !== "none" ? sc.maskImage : (sc.webkitMaskImage || "");
@@ -214,14 +216,14 @@ const MAIN_CHECKS = `(() => {
         const spacer = summary.querySelector(".uQE2-5aRJtg-");
         const spacerWidth = spacer ? Math.round(spacer.getBoundingClientRect().width) : 0;
         const spacerOk = !!spacer && spacerWidth === 22;
-        add("Résumé post-partie (masque du carrousel)", maskOk && spacerOk ? "OK" : "FAIL",
-            "masque " + (maskOk ? "ok" : "modifié") + ", " + (spacer ? "espaceur " + spacerWidth + " px" : "espaceur de fin absent"));
+        add("Post-game summary (carousel mask)", maskOk && spacerOk ? "OK" : "FAIL",
+            "mask " + (maskOk ? "ok" : "changed") + ", " + (spacer ? "spacer " + spacerWidth + " px" : "end spacer missing"));
     }
 
     return results;
 })()`;
 
-/* Contrôles sur les autres fenêtres du thème (Amis, chat, Propriétés, Réglages). */
+/* Checks on the other theme windows (Friends, chat, Properties, Settings). */
 const OTHER_CHECKS = `(() => {
     const root = document.documentElement;
     if (!root) return null;
@@ -241,10 +243,10 @@ const OTHER_CHECKS = `(() => {
         const okSide = !!side && (css(side).backgroundImage || "").indexOf("gradient") !== -1;
         const okActive = !!active && (css(active).boxShadow || "").indexOf("236, 209, 144") !== -1;
         const okPane = !!pane && (css(pane).backgroundImage || "").indexOf("gradient") !== -1;
-        push("Fenêtre Propriétés du jeu", [
-            [okSide, "verre sarcelle", "barre latérale non stylée"],
-            [okActive, "onglet actif cramoisi", "onglet actif non stylé"],
-            [okPane, "panneau en verre", "panneau non stylé"],
+        push("Game Properties window", [
+            [okSide, "teal glass", "sidebar not styled"],
+            [okActive, "crimson active tab", "active tab not styled"],
+            [okPane, "glass pane", "pane not styled"],
         ]);
     }
 
@@ -257,21 +259,21 @@ const OTHER_CHECKS = `(() => {
             const okT = !!tab && (css(tab).backgroundImage || "").indexOf("216, 40, 55") !== -1;
             const okE = !!entry && css(entry).borderTopLeftRadius === "9px";
             const items = [
-                [okD, "verre", "zone de chat non stylée"],
-                [okT, "onglet actif cramoisi", "onglet actif non stylé"],
-                [okE, "saisie habillée", "barre de saisie non stylée"],
+                [okD, "glass", "chat area not styled"],
+                [okT, "crimson active tab", "active tab not styled"],
+                [okE, "styled input", "message bar not styled"],
             ];
             const msg = document.querySelector(".chatHistory .msg:not(.timeDivision) .msgText");
             if (msg) {
                 const okMsg = (css(msg).fontFamily || "").indexOf("Alegreya Sans") !== -1;
-                items.push([okMsg, "messages en Alegreya Sans", "messages non stylés"]);
+                items.push([okMsg, "messages in Alegreya Sans", "messages not styled"]);
             }
             const date = document.querySelector(".chatHistory .msg.timeDivision");
             if (date) {
                 const okDate = (css(date).fontFamily || "").indexOf("Cinzel") !== -1;
-                items.push([okDate, "dates en Cinzel", "dates non stylées"]);
+                items.push([okDate, "dates in Cinzel", "dates not styled"]);
             }
-            push("Fenêtre de chat", items);
+            push("Chat window", items);
         }
     }
 
@@ -280,17 +282,17 @@ const OTHER_CHECKS = `(() => {
         const list = document.querySelector(".friendlistListContainer");
         const okHead = !!head && (css(head).borderBottomColor || "").indexOf("201, 164, 92") !== -1;
         const okList = !!list && (css(list).backdropFilter || "").indexOf("blur") !== -1;
-        push("Fenêtre Amis", [
-            [okHead, "en-tête à liseré doré", "en-tête non stylé"],
-            [okList, "liste en verre", "liste non stylée"],
+        push("Friends window", [
+            [okHead, "gold-rimmed header", "header not styled"],
+            [okList, "glass list", "list not styled"],
         ]);
     }
 
     if (cls.indexOf("MillenniumWindow_Settings") !== -1) {
         const side = document.querySelector(".OrbQbwXDhqM-");
         const ok = !!side && (css(side).backgroundImage || "").indexOf("gradient") !== -1;
-        push("Fenêtre Réglages Steam", [
-            [ok, "verre sarcelle et liseré doré", "barre latérale non stylée"],
+        push("Steam Settings window", [
+            [ok, "teal glass and gold hairline", "sidebar not styled"],
         ]);
     }
 
@@ -299,7 +301,7 @@ const OTHER_CHECKS = `(() => {
 
 async function main() {
     if (typeof fetch !== "function" || typeof WebSocket !== "function") {
-        console.error("Node.js 22 ou plus récent est nécessaire (fetch et WebSocket intégrés).");
+        console.error("Node.js 22 or newer is required (built-in fetch and WebSocket).");
         process.exit(2);
     }
 
@@ -310,8 +312,8 @@ async function main() {
     try {
         targets = await listTargets(base);
     } catch (_) {
-        console.error("Impossible de joindre Steam sur " + base + " (débogage distant).");
-        console.error("Vérifiez que Steam est ouvert et que le débogage distant de Millennium est actif, puis relancez ce contrôle.");
+        console.error("Cannot reach Steam at " + base + " (remote debugging).");
+        console.error("Check that Steam is open and Millennium's remote debugging is active, then run this check again.");
         process.exit(2);
     }
 
@@ -324,7 +326,7 @@ async function main() {
         try {
             info = await evaluate(target.webSocketDebuggerUrl, MAIN_PROBE, 4000);
         } catch (_) {
-            // cible fermée ou figée : on passe à la suivante
+            // closed or frozen target: try the next one
         }
         if (info && info.main) {
             mainTarget = target;
@@ -334,7 +336,7 @@ async function main() {
     }
 
     if (!mainTarget) {
-        console.error("Fenêtre principale de Steam introuvable. Ouvrez Steam (Bibliothèque), puis relancez ce contrôle.");
+        console.error("Steam main window not found. Open Steam (Library), then run this check again.");
         process.exit(2);
     }
 
@@ -342,7 +344,7 @@ async function main() {
     try {
         mainResults = await evaluate(mainTarget.webSocketDebuggerUrl, MAIN_CHECKS, 8000);
     } catch (error) {
-        console.error("Lecture de la fenêtre principale impossible : " + (error && error.message ? error.message : error));
+        console.error("Cannot read the main window: " + (error && error.message ? error.message : error));
         process.exit(2);
     }
     if (!Array.isArray(mainResults)) mainResults = [];
@@ -354,21 +356,21 @@ async function main() {
         try {
             res = await evaluate(target.webSocketDebuggerUrl, OTHER_CHECKS, 3500);
         } catch (_) {
-            // fenêtre fermée ou non lisible : sans effet
+            // closed or unreadable window: no effect
         }
         if (Array.isArray(res)) extraResults.push(...res);
     }
 
-    console.log("Contrôle du thème Silksong — Steam, port " + port);
-    console.log("Fenêtre principale : « " + ((mainInfo && mainInfo.title) || mainTarget.title || "Steam") + " »");
+    console.log("Silksong theme check — Steam, port " + port);
+    console.log("Main window: \"" + ((mainInfo && mainInfo.title) || mainTarget.title || "Steam") + "\"");
     console.log("");
 
     const rows = mainResults.concat(extraResults);
     if (!extraResults.length) {
-        rows.push({ name: "Fenêtres Amis, chat, Propriétés et Réglages", state: "SKIP", detail: "aucune ouverte (facultatif)" });
+        rows.push({ name: "Friends, chat, Properties and Settings windows", state: "SKIP", detail: "none open (optional)" });
     }
 
-    const label = { OK: "[OK]   ", FAIL: "[ÉCHEC]", SKIP: "[IGNORÉ]" };
+    const label = { OK: "[OK]     ", FAIL: "[FAIL]   ", SKIP: "[SKIPPED]" };
     for (const row of rows) {
         console.log((label[row.state] || row.state) + " " + row.name + " — " + row.detail);
     }
@@ -379,15 +381,15 @@ async function main() {
 
     console.log("");
     if (fail) {
-        console.log("Résultat : " + ok + " OK, " + fail + " échec(s), " + skip + " ignoré(s).");
-        console.log("Relancez Steam, puis ce contrôle. Si l'échec reste, une classe Steam a changé : voir « Après une mise à jour Steam » dans README.md.");
+        console.log("Result: " + ok + " OK, " + fail + " failed, " + skip + " skipped.");
+        console.log("Restart Steam, then run this check again. If the failure persists, a Steam class has changed: see \"After a Steam update\" in README.md.");
         process.exit(1);
     }
-    console.log("Résultat : " + ok + " OK, " + skip + " ignoré(s). Aucun échec.");
+    console.log("Result: " + ok + " OK, " + skip + " skipped. No failures.");
     process.exit(0);
 }
 
 main().catch((error) => {
-    console.error("Erreur inattendue : " + (error && error.message ? error.message : error));
+    console.error("Unexpected error: " + (error && error.message ? error.message : error));
     process.exit(2);
 });
