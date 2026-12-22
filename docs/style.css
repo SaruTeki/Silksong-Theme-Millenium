@@ -330,7 +330,8 @@ p {
   gap: clamp(32px, 5vw, 64px);
 }
 
-/* The title is sized from this column, so "Silksong" always fits whole. */
+/* The title is sized from this column ("Silksong" in Cinzel 700 is about
+   5em wide), so the word always fits whole, down to narrow phones. */
 .hero-copy {
   min-width: 0;
   container-type: inline-size;
@@ -367,8 +368,8 @@ p {
 .hero-title {
   margin: 14px 0 10px;
   font-weight: 700;
-  font-size: clamp(3rem, 6.9vw, 6.4rem);
-  font-size: clamp(3rem, 19cqw, 6.4rem);
+  font-size: clamp(2.5rem, 6.9vw, 6.4rem);
+  font-size: clamp(2.5rem, 19cqw, 6.4rem);
   line-height: 0.92;
   letter-spacing: 0.01em;
   color: var(--bone);
