@@ -320,6 +320,7 @@ p {
 
 .hero {
   padding: clamp(44px, 6vw, 86px) 0 clamp(30px, 4vw, 46px);
+  overflow-x: clip;
 }
 
 .hero-grid {
@@ -327,6 +328,12 @@ p {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
   align-items: center;
   gap: clamp(32px, 5vw, 64px);
+}
+
+/* The title is sized from this column, so "Silksong" always fits whole. */
+.hero-copy {
+  min-width: 0;
+  container-type: inline-size;
 }
 
 .eyebrow {
@@ -360,7 +367,8 @@ p {
 .hero-title {
   margin: 14px 0 10px;
   font-weight: 700;
-  font-size: clamp(4rem, 9.4vw, 8.2rem);
+  font-size: clamp(3rem, 6.9vw, 6.4rem);
+  font-size: clamp(3rem, 19cqw, 6.4rem);
   line-height: 0.92;
   letter-spacing: 0.01em;
   color: var(--bone);
@@ -1735,10 +1743,6 @@ p {
 
   .hero {
     padding-top: 34px;
-  }
-
-  .hero-title {
-    font-size: clamp(3rem, 16.5vw, 5.4rem);
   }
 
   .hero-visual::before {
