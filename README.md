@@ -4,7 +4,7 @@
 
 A Steam theme for [Millennium](https://steambrew.app/), inspired by **Hollow Knight: Silksong**.
 
-[Showcase page](https://saruteki.github.io/silksong/) · [Download silksong-theme.zip](https://github.com/SaruTeki/silksong/raw/main/silksong-theme.zip) · [Installation](#installation) · [After a Steam update](#after-a-steam-update)
+[Showcase page](https://saruteki.github.io/silksong/) · [Download silksong-theme.zip](https://github.com/SaruTeki/silksong/releases/download/v1.4.0/silksong-theme.zip) · [Installation](#installation) · [After a Steam update](#after-a-steam-update)
 
 `Steam` `Millennium` `Theme 1.4.0` `Fonts included` `Unofficial fan theme`
 
